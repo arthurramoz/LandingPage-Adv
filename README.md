@@ -1,0 +1,1 @@
+BoilerPlate de Arthur Moreira Ramos para projetos NEXT.JS
