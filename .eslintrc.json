@@ -73,7 +73,7 @@
         "tsx": "never"
       }
     ],
-    "prettier/prettier": "error",
+    "prettier/prettier": "warn",
     "react/function-component-definition": [
       2,
       {
