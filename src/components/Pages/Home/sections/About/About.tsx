@@ -54,15 +54,15 @@ const About = () => {
             Com mais de 15 anos de atuação, a Dra. Solange construiu uma
             trajetória marcada pela dedicação aos seus clientes e pela busca
             incansável por resultados justos. Formada em Direito com
-            especializações em áreas estratégicas, atua com ética,
-            transparência e o comprometimento que cada caso exige.
+            especializações em áreas estratégicas, atua com ética, transparência
+            e o comprometimento que cada caso exige.
           </AboutDescription>
 
           <AboutDescription>
             Acreditamos que cada cliente merece um atendimento personalizado,
-            com escuta ativa e soluções jurídicas sob medida. Nosso
-            escritório combina experiência sólida com uma abordagem moderna
-            e humanizada do Direito.
+            com escuta ativa e soluções jurídicas sob medida. Nosso escritório
+            combina experiência sólida com uma abordagem moderna e humanizada do
+            Direito.
           </AboutDescription>
 
           <AboutStats>

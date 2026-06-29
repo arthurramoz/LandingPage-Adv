@@ -35,7 +35,10 @@ const QUICK_LINKS = [
 
 const CONTACT_LINKS = [
   { label: '(11) 99999-9999', href: 'tel:+5511999999999' },
-  { label: 'contato@drasolange.com.br', href: 'mailto:contato@drasolange.com.br' },
+  {
+    label: 'contato@drasolange.com.br',
+    href: 'mailto:contato@drasolange.com.br',
+  },
   { label: 'Rua Exemplo, 123 — Centro', href: '#contato' },
   { label: 'São Paulo/SP', href: '#contato' },
 ];
@@ -66,8 +69,7 @@ const Footer = () => {
           </FooterLogo>
           <FooterDescription>
             Advocacia comprometida com a justiça e com a defesa dos seus
-            direitos. Atendimento humanizado e soluções jurídicas
-            eficientes.
+            direitos. Atendimento humanizado e soluções jurídicas eficientes.
           </FooterDescription>
           <FooterSocials>
             {SOCIALS.map(social => (
@@ -114,8 +116,7 @@ const Footer = () => {
       <FooterBottom>
         <FooterBottomContent>
           <FooterCopy>
-            &copy; {currentYear} Dra. Solange — Todos os direitos
-            reservados.
+            &copy; {currentYear} Dra. Solange — Todos os direitos reservados.
           </FooterCopy>
           <FooterOab>OAB/SP 000.000</FooterOab>
         </FooterBottomContent>

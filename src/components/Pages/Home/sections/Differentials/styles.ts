@@ -30,7 +30,8 @@ export const DiffGrid = styled.div`
 
 export const DiffItem = styled.div`
   text-align: center;
-  padding: ${({ theme }) => theme.spacing['2xl']} ${({ theme }) => theme.spacing.lg};
+  padding: ${({ theme }) => theme.spacing['2xl']}
+    ${({ theme }) => theme.spacing.lg};
   border-radius: ${({ theme }) => theme.radius.lg};
   transition: all ${({ theme }) => theme.transitions.base};
 

@@ -50,9 +50,9 @@ const Contact = () => {
           <ContactTag>Contato</ContactTag>
           <ContactTitle>Precisa de Assessoria Jurídica?</ContactTitle>
           <ContactDescription>
-            Entre em contato conosco para agendar uma consulta. Estamos
-            prontos para ouvir sua história e defender seus direitos com
-            a dedicação que você merece.
+            Entre em contato conosco para agendar uma consulta. Estamos prontos
+            para ouvir sua história e defender seus direitos com a dedicação que
+            você merece.
           </ContactDescription>
 
           <ContactInfoList>
@@ -73,8 +73,8 @@ const Contact = () => {
         <ContactCtaArea>
           <ContactCtaTitle>Fale Conosco pelo WhatsApp</ContactCtaTitle>
           <ContactCtaText>
-            Atendimento rápido e prático. Clique no botão abaixo e envie
-            sua mensagem diretamente para nosso escritório.
+            Atendimento rápido e prático. Clique no botão abaixo e envie sua
+            mensagem diretamente para nosso escritório.
           </ContactCtaText>
           <WhatsAppButton
             href="https://wa.me/5511999999999?text=Olá! Gostaria de agendar uma consulta."

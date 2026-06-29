@@ -58,8 +58,8 @@ const PracticeAreas = () => {
       <SectionTitle>Áreas de Atuação</SectionTitle>
       <GoldDivider />
       <SectionSubtitle>
-        Atendimento especializado nas principais áreas do Direito, com
-        foco na solução eficiente do seu problema.
+        Atendimento especializado nas principais áreas do Direito, com foco na
+        solução eficiente do seu problema.
       </SectionSubtitle>
 
       <AreasGrid>

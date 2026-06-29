@@ -109,7 +109,11 @@ const Header = () => {
 
       <MobileNavOverlay $open={mobileOpen} onClick={closeMobile} />
       <MobileNav $open={mobileOpen}>
-        <MobileNavClose type="button" onClick={closeMobile} aria-label="Fechar menu">
+        <MobileNavClose
+          type="button"
+          onClick={closeMobile}
+          aria-label="Fechar menu"
+        >
           <Icon icon="mdi:close" />
         </MobileNavClose>
 

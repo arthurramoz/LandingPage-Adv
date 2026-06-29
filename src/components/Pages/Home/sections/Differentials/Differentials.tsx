@@ -46,8 +46,8 @@ const Differentials = () => {
       <SectionTitle>Por Que Nos Escolher</SectionTitle>
       <GoldDivider />
       <SectionSubtitle>
-        Nosso compromisso é oferecer um serviço jurídico de excelência,
-        com valores que fazem a diferença.
+        Nosso compromisso é oferecer um serviço jurídico de excelência, com
+        valores que fazem a diferença.
       </SectionSubtitle>
 
       <DiffGrid>

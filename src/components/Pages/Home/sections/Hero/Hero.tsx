@@ -39,15 +39,14 @@ const Hero = () => {
           </HeroTag>
 
           <HeroTitle>
-            Sua causa merece{' '}
-            <HeroHighlight>dedicação</HeroHighlight> e{' '}
+            Sua causa merece <HeroHighlight>dedicação</HeroHighlight> e{' '}
             <HeroHighlight>excelência</HeroHighlight>
           </HeroTitle>
 
           <HeroDescription>
             Assessoria jurídica personalizada com atendimento humanizado.
-            Defendemos seus direitos com compromisso, ética e a experiência
-            que o seu caso exige.
+            Defendemos seus direitos com compromisso, ética e a experiência que
+            o seu caso exige.
           </HeroDescription>
 
           <HeroActions>
@@ -69,7 +68,10 @@ const Hero = () => {
                 e.preventDefault();
                 handleScroll('#areas');
               }}
-              style={{ color: 'rgba(255,255,255,0.9)', borderColor: 'rgba(255,255,255,0.3)' }}
+              style={{
+                color: 'rgba(255,255,255,0.9)',
+                borderColor: 'rgba(255,255,255,0.3)',
+              }}
             >
               Conheça nossas áreas
             </ButtonOutline>
