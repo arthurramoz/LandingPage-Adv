@@ -63,7 +63,7 @@ const AuthProvider = ({ children }: ChildrenProps) => {
     setUser({} as User);
   };
 
-  const publicRoutes = ['/login'];
+  const publicRoutes = ['/login', '/', '/recovery'];
 
   if (loading) {
     return null;
@@ -73,10 +73,7 @@ const AuthProvider = ({ children }: ChildrenProps) => {
     redirect('/login');
   }
 
-  if (
-    (isAuthenticated && publicRoutes.includes(pathname)) ||
-    pathname === '/'
-  ) {
+  if (isAuthenticated && pathname === '/login') {
     redirect('/home');
   }
 

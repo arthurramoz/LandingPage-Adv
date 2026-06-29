@@ -10,7 +10,6 @@ import { GlobalStyle } from '@/styles/global';
 import { theme } from '@/styles/theme';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import handleError from '@/utils/handleToast';
-import AuthProvider from '@/hooks/useAuth';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -30,9 +29,7 @@ const Providers = ({ children }: PropsWithChildren) => {
       <ThemeProvider theme={theme}>
         <QueryClientProvider client={queryClient}>
           <GlobalStyle />
-          <AuthProvider>
-            {children}
-          </AuthProvider>
+          {children}
           <ToastContainer
             style={{
               zIndex: 999999,
