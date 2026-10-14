@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Icon } from '@iconify/react';
 import { Button, ButtonOutline } from '@/components/Shared/styles';
 import {
@@ -13,7 +14,6 @@ import {
   HeroActions,
   HeroImageArea,
   HeroImageWrapper,
-  HeroImage,
   HeroDecoration,
   HeroScrollIndicator,
 } from './styles';
@@ -34,7 +34,7 @@ const Hero = () => {
       <HeroContent>
         <HeroTextArea>
           <HeroTag>
-            <Icon icon="mdi:scale-balance" />
+            <Icon icon="mdi:scale-balance" aria-hidden="true" />
             Advocacia de Excelência
           </HeroTag>
 
@@ -58,7 +58,7 @@ const Hero = () => {
                 handleScroll('#contato');
               }}
             >
-              <Icon icon="mdi:whatsapp" />
+              <Icon icon="mdi:whatsapp" aria-hidden="true" />
               Fale Conosco
             </Button>
             <ButtonOutline
@@ -81,9 +81,19 @@ const Hero = () => {
         <HeroImageArea>
           <div style={{ position: 'relative' }}>
             <HeroImageWrapper>
-              <HeroImage
+              <Image
                 src="/img/hero-advogada.jpg"
-                alt="Dra. Solange - Advogada"
+                alt="Dra. Solange - Advogada e Assessora Jurídica"
+                width={380}
+                height={460}
+                priority
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  objectPosition: 'center top',
+                  display: 'block',
+                }}
               />
             </HeroImageWrapper>
             <HeroDecoration />
@@ -91,9 +101,13 @@ const Hero = () => {
         </HeroImageArea>
       </HeroContent>
 
-      <HeroScrollIndicator onClick={() => handleScroll('#sobre')}>
+      <HeroScrollIndicator
+        type="button"
+        onClick={() => handleScroll('#sobre')}
+        aria-label="Rolar para a seção Sobre"
+      >
         <span>Scroll</span>
-        <Icon icon="mdi:chevron-down" />
+        <Icon icon="mdi:chevron-down" aria-hidden="true" />
       </HeroScrollIndicator>
     </HeroSection>
   );

@@ -11,12 +11,15 @@ export const HeaderContainer = styled.header<HeaderContainerProps>`
   left: 0;
   right: 0;
   z-index: 1000;
-  transition: all ${({ theme }) => theme.transitions.base};
+  transition: background ${({ theme }) => theme.transitions.base},
+    box-shadow ${({ theme }) => theme.transitions.base};
 
   ${({ $scrolled, theme }) =>
     $scrolled
       ? css`
-          background: ${theme.colors.white};
+          background: rgba(255, 255, 255, 0.95);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
           box-shadow: ${theme.shadows.md};
         `
       : css`
@@ -45,7 +48,7 @@ export const Logo = styled.a<ScrolledProps>`
   gap: ${({ theme }) => theme.spacing.sm};
   cursor: pointer;
   text-decoration: none;
-  transition: all ${({ theme }) => theme.transitions.base};
+  transition: opacity ${({ theme }) => theme.transitions.base};
 
   &:hover {
     opacity: 0.85;
@@ -149,7 +152,10 @@ export const CtaButton = styled.a<ScrolledProps>`
   border-radius: ${({ theme }) => theme.radius.md};
   border: 2px solid ${({ theme }) => theme.colors.accent};
   cursor: pointer;
-  transition: all ${({ theme }) => theme.transitions.base};
+  transition: background ${({ theme }) => theme.transitions.base},
+    color ${({ theme }) => theme.transitions.base},
+    transform ${({ theme }) => theme.transitions.base},
+    box-shadow ${({ theme }) => theme.transitions.base};
   text-decoration: none;
   white-space: nowrap;
   background: ${({ $scrolled, theme }) =>
@@ -270,7 +276,7 @@ export const MobileCtaButton = styled.a`
   color: ${({ theme }) => theme.colors.white};
   text-decoration: none;
   margin-top: ${({ theme }) => theme.spacing.lg};
-  transition: all ${({ theme }) => theme.transitions.base};
+  transition: background ${({ theme }) => theme.transitions.base};
 
   &:hover {
     background: ${({ theme }) => theme.colors.accentDark};

@@ -86,7 +86,10 @@ export const FooterSocialLink = styled.a`
   justify-content: center;
   color: rgba(255, 255, 255, 0.7);
   text-decoration: none;
-  transition: all ${({ theme }) => theme.transitions.base};
+  transition: background ${({ theme }) => theme.transitions.base},
+    border-color ${({ theme }) => theme.transitions.base},
+    color ${({ theme }) => theme.transitions.base},
+    transform ${({ theme }) => theme.transitions.base};
 
   svg {
     font-size: 1.125rem;

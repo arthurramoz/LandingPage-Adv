@@ -95,7 +95,11 @@ const buttonBase = css`
   border-radius: ${({ theme }) => theme.radius.md};
   border: 2px solid transparent;
   cursor: pointer;
-  transition: all ${({ theme }) => theme.transitions.base};
+  transition: background ${({ theme }) => theme.transitions.base},
+    color ${({ theme }) => theme.transitions.base},
+    border-color ${({ theme }) => theme.transitions.base},
+    transform ${({ theme }) => theme.transitions.base},
+    box-shadow ${({ theme }) => theme.transitions.base};
   text-decoration: none;
   white-space: nowrap;
 
@@ -165,7 +169,9 @@ export const Card = styled.div`
   padding: ${({ theme }) => theme.spacing['2xl']};
   box-shadow: ${({ theme }) => theme.shadows.card};
   border: 1px solid ${({ theme }) => theme.colors.border};
-  transition: all ${({ theme }) => theme.transitions.base};
+  transition: transform ${({ theme }) => theme.transitions.base},
+    box-shadow ${({ theme }) => theme.transitions.base},
+    border-color ${({ theme }) => theme.transitions.base};
 
   &:hover {
     box-shadow: ${({ theme }) => theme.shadows.cardHover};

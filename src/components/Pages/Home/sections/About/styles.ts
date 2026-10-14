@@ -104,6 +104,7 @@ export const BadgeNumber = styled.span`
   font-weight: ${({ theme }) => theme.fontWeights.bold};
   color: ${({ theme }) => theme.colors.white};
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 `;
 
 export const BadgeText = styled.span`
@@ -173,6 +174,7 @@ export const AboutStatNumber = styled.span`
   color: ${({ theme }) => theme.colors.accent};
   line-height: 1;
   margin-bottom: ${({ theme }) => theme.spacing.xs};
+  font-variant-numeric: tabular-nums;
 `;
 
 export const AboutStatLabel = styled.span`

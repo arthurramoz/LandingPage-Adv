@@ -47,6 +47,16 @@ const Header = () => {
     setMobileOpen(false);
   }, []);
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && mobileOpen) {
+        closeMobile();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileOpen, closeMobile]);
+
   const handleNavClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
       e.preventDefault();
@@ -67,6 +77,7 @@ const Header = () => {
             href="#inicio"
             $scrolled={scrolled}
             onClick={e => handleNavClick(e, '#inicio')}
+            aria-label="Dra. Solange Advocacia - Ir para o início"
           >
             <LogoIcon>S</LogoIcon>
             <LogoText>
@@ -75,7 +86,7 @@ const Header = () => {
             </LogoText>
           </Logo>
 
-          <Nav>
+          <Nav aria-label="Navegação Principal">
             {NAV_ITEMS.map(item => (
               <NavLink
                 key={item.href}
@@ -100,21 +111,22 @@ const Header = () => {
             $scrolled={scrolled}
             type="button"
             onClick={() => setMobileOpen(true)}
-            aria-label="Abrir menu"
+            aria-label="Abrir menu de navegação"
+            aria-expanded={mobileOpen}
           >
-            <Icon icon="mdi:menu" />
+            <Icon icon="mdi:menu" aria-hidden="true" />
           </MobileMenuButton>
         </HeaderContent>
       </HeaderContainer>
 
-      <MobileNavOverlay $open={mobileOpen} onClick={closeMobile} />
-      <MobileNav $open={mobileOpen}>
+      <MobileNavOverlay $open={mobileOpen} onClick={closeMobile} aria-hidden={!mobileOpen} />
+      <MobileNav $open={mobileOpen} aria-label="Menu móvel">
         <MobileNavClose
           type="button"
           onClick={closeMobile}
-          aria-label="Fechar menu"
+          aria-label="Fechar menu de navegação"
         >
-          <Icon icon="mdi:close" />
+          <Icon icon="mdi:close" aria-hidden="true" />
         </MobileNavClose>
 
         {NAV_ITEMS.map(item => (

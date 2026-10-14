@@ -92,3 +92,20 @@ export const AreaDescription = styled.p`
   color: ${({ theme }) => theme.colors.textMuted};
   line-height: 1.7;
 `;
+
+export const AreaLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing.xs};
+  font-size: ${({ theme }) => theme.fontSizes.sm};
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  color: ${({ theme }) => theme.colors.accent};
+  margin-top: ${({ theme }) => theme.spacing.md};
+  transition: gap ${({ theme }) => theme.transitions.fast},
+    color ${({ theme }) => theme.transitions.fast};
+
+  &:hover {
+    color: ${({ theme }) => theme.colors.accentDark};
+    gap: ${({ theme }) => theme.spacing.sm};
+  }
+`;

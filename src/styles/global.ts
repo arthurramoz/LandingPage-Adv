@@ -50,6 +50,49 @@ export const GlobalStyle = createGlobalStyle`
     font-family: ${({ theme }) => theme.fonts.heading};
     line-height: 1.2;
     color: ${({ theme }) => theme.colors.primary};
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.accent};
+    outline-offset: 3px;
+  }
+
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+
+  .sr-skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1.5rem;
+    z-index: 99999;
+    padding: 0.75rem 1.5rem;
+    background: ${({ theme }) => theme.colors.accent};
+    color: ${({ theme }) => theme.colors.white};
+    font-weight: 600;
+    border-radius: 4px;
+    box-shadow: ${({ theme }) => theme.shadows.lg};
+    transition: top 0.2s ease;
+
+    &:focus {
+      top: 1rem;
+      outline: 2px solid ${({ theme }) => theme.colors.white};
+      outline-offset: 2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 
   a {

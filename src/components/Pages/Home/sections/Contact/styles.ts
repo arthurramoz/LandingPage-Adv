@@ -165,15 +165,17 @@ export const WhatsAppButton = styled.a`
   align-items: center;
   justify-content: center;
   gap: ${({ theme }) => theme.spacing.sm};
-  padding: 1rem 2.5rem;
+  padding: 0.875rem 2rem;
   background: #25d366;
   color: ${({ theme }) => theme.colors.white};
   font-family: ${({ theme }) => theme.fonts.body};
-  font-size: ${({ theme }) => theme.fontSizes.md};
+  font-size: ${({ theme }) => theme.fontSizes.base};
   font-weight: ${({ theme }) => theme.fontWeights.semibold};
   border-radius: ${({ theme }) => theme.radius.full};
   text-decoration: none;
-  transition: all ${({ theme }) => theme.transitions.base};
+  transition: background ${({ theme }) => theme.transitions.base},
+    transform ${({ theme }) => theme.transitions.base},
+    box-shadow ${({ theme }) => theme.transitions.base};
   box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
 
   svg {
@@ -188,7 +190,133 @@ export const WhatsAppButton = styled.a`
 `;
 
 export const ContactMapNote = styled.p`
+  font-size: ${({ theme }) => theme.fontSizes.xs};
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: ${({ theme }) => theme.spacing.md};
+`;
+
+// ─── Consultation Form Styles ────────────────────────────────
+
+export const ContactForm = styled.form`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing.md};
+  text-align: left;
+`;
+
+export const FormRow = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: ${({ theme }) => theme.spacing.md};
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+export const FormGroup = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing.xs};
+`;
+
+export const FormLabel = styled.label`
+  font-size: ${({ theme }) => theme.fontSizes.xs};
+  font-weight: ${({ theme }) => theme.fontWeights.medium};
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.5px;
+  cursor: pointer;
+`;
+
+const inputShared = `
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: #1A1A1A;
+  background: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &::placeholder {
+    color: #9D9D9E;
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: #C5A55A;
+    box-shadow: 0 0 0 3px rgba(197, 165, 90, 0.3);
+  }
+`;
+
+export const FormInput = styled.input`
+  ${inputShared}
+`;
+
+export const FormSelect = styled.select`
+  ${inputShared}
+  cursor: pointer;
+`;
+
+export const FormTextarea = styled.textarea`
+  ${inputShared}
+  resize: vertical;
+  min-height: 90px;
+`;
+
+export const FormErrorMessage = styled.span`
+  font-size: ${({ theme }) => theme.fontSizes.xs};
+  color: #FF8080;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+`;
+
+export const FormSubmitButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: ${({ theme }) => theme.spacing.sm};
+  width: 100%;
+  padding: 0.875rem 2rem;
+  font-family: ${({ theme }) => theme.fonts.body};
+  font-size: ${({ theme }) => theme.fontSizes.base};
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  border-radius: ${({ theme }) => theme.radius.md};
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(
+    135deg,
+    ${({ theme }) => theme.colors.accent},
+    ${({ theme }) => theme.colors.accentDark}
+  );
+  color: ${({ theme }) => theme.colors.white};
+  box-shadow: ${({ theme }) => theme.shadows.gold};
+  transition: transform ${({ theme }) => theme.transitions.base},
+    box-shadow ${({ theme }) => theme.transitions.base},
+    opacity ${({ theme }) => theme.transitions.base};
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(197, 165, 90, 0.4);
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+`;
+
+export const FormSuccessBanner = styled.div`
+  background: rgba(45, 172, 62, 0.15);
+  border: 1px solid rgba(45, 172, 62, 0.4);
+  border-radius: ${({ theme }) => theme.radius.md};
+  padding: ${({ theme }) => theme.spacing.md};
+  color: #75E088;
   font-size: ${({ theme }) => theme.fontSizes.sm};
-  color: rgba(255, 255, 255, 0.5);
-  margin-top: ${({ theme }) => theme.spacing.lg};
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing.xs};
 `;

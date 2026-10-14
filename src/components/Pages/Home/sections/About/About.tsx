@@ -1,10 +1,10 @@
+import Image from 'next/image';
 import { GoldDivider } from '@/components/Shared/styles';
 import {
   AboutSection,
   AboutContent,
   AboutImageArea,
   AboutImageWrapper,
-  AboutImage,
   AboutExperienceBadge,
   BadgeNumber,
   BadgeText,
@@ -30,9 +30,18 @@ const About = () => {
       <AboutContent>
         <AboutImageArea>
           <AboutImageWrapper>
-            <AboutImage
+            <Image
               src="/img/about-advogada.jpg"
-              alt="Dra. Solange em seu escritório"
+              alt="Dra. Solange em seu escritório de advocacia"
+              width={420}
+              height={520}
+              loading="lazy"
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                display: 'block',
+              }}
             />
           </AboutImageWrapper>
           <AboutExperienceBadge>

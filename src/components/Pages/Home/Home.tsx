@@ -2,6 +2,7 @@
 
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
+import FloatingWhatsApp from '@/components/FloatingWhatsApp/FloatingWhatsApp';
 import Hero from './sections/Hero/Hero';
 import About from './sections/About/About';
 import PracticeAreas from './sections/PracticeAreas/PracticeAreas';
@@ -14,13 +15,16 @@ const Home = () => {
   return (
     <HomeContainer>
       <Header />
-      <Hero />
-      <About />
-      <PracticeAreas />
-      <Differentials />
-      <Testimonials />
-      <Contact />
+      <main id="conteudo-principal">
+        <Hero />
+        <About />
+        <PracticeAreas />
+        <Differentials />
+        <Testimonials />
+        <Contact />
+      </main>
       <Footer />
+      <FloatingWhatsApp />
     </HomeContainer>
   );
 };

@@ -178,7 +178,7 @@ export const HeroDecoration = styled.div`
   z-index: -1;
 `;
 
-export const HeroScrollIndicator = styled.div`
+export const HeroScrollIndicator = styled.button`
   position: absolute;
   bottom: 2rem;
   left: 50%;
@@ -187,11 +187,20 @@ export const HeroScrollIndicator = styled.div`
   flex-direction: column;
   align-items: center;
   gap: ${({ theme }) => theme.spacing.sm};
-  color: rgba(255, 255, 255, 0.5);
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  color: rgba(255, 255, 255, 0.6);
   font-size: ${({ theme }) => theme.fontSizes.xs};
   letter-spacing: 2px;
   text-transform: uppercase;
   cursor: pointer;
+  padding: 0.5rem;
+  transition: color ${({ theme }) => theme.transitions.base};
+
+  &:hover {
+    color: ${({ theme }) => theme.colors.accentLight};
+  }
 
   @keyframes bounce {
     0%,

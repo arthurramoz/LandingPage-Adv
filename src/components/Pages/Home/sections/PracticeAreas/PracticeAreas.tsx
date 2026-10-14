@@ -11,6 +11,7 @@ import {
   AreaIcon,
   AreaTitle,
   AreaDescription,
+  AreaLink,
 } from './styles';
 
 const PRACTICE_AREAS = [
@@ -66,10 +67,13 @@ const PracticeAreas = () => {
         {PRACTICE_AREAS.map(area => (
           <AreaCard key={area.title}>
             <AreaIcon>
-              <Icon icon={area.icon} />
+              <Icon icon={area.icon} aria-hidden="true" />
             </AreaIcon>
             <AreaTitle>{area.title}</AreaTitle>
             <AreaDescription>{area.description}</AreaDescription>
+            <AreaLink href="#contato">
+              Consultar caso <Icon icon="mdi:arrow-right" aria-hidden="true" />
+            </AreaLink>
           </AreaCard>
         ))}
       </AreasGrid>

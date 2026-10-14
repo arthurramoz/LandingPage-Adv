@@ -54,7 +54,7 @@ const Differentials = () => {
         {DIFFERENTIALS.map(diff => (
           <DiffItem key={diff.title}>
             <DiffIcon>
-              <Icon icon={diff.icon} />
+              <Icon icon={diff.icon} aria-hidden="true" />
             </DiffIcon>
             <DiffTitle>{diff.title}</DiffTitle>
             <DiffDescription>{diff.description}</DiffDescription>

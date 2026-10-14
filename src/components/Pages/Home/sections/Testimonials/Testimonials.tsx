@@ -40,10 +40,10 @@ const TESTIMONIALS = [
 ];
 
 const Stars = () => (
-  <TestimonialStars>
+  <TestimonialStars aria-label="Avaliação 5 estrelas">
     {Array.from({ length: 5 }).map((_, i) => (
       // eslint-disable-next-line react/no-array-index-key
-      <Icon key={i} icon="mdi:star" />
+      <Icon key={i} icon="mdi:star" aria-hidden="true" />
     ))}
   </TestimonialStars>
 );
