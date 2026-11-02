@@ -47,6 +47,21 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'pt_BR',
     siteName: `${SITE.name} Advocacia`,
+    images: [
+      {
+        url: '/img/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: TITLE,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description:
+      'Advocacia especializada com atendimento humanizado e excelência jurídica.',
+    images: ['/img/og-image.png'],
   },
 };
 
