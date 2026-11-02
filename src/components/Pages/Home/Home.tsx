@@ -1,32 +1,31 @@
 'use client';
 
-import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp/FloatingWhatsApp';
-import Hero from './sections/Hero/Hero';
+import Header from '@/components/Header/Header';
 import About from './sections/About/About';
-import PracticeAreas from './sections/PracticeAreas/PracticeAreas';
-import Differentials from './sections/Differentials/Differentials';
-import Testimonials from './sections/Testimonials/Testimonials';
 import Contact from './sections/Contact/Contact';
-import { HomeContainer } from './styles';
+import Differentials from './sections/Differentials/Differentials';
+import Faq from './sections/Faq/Faq';
+import Hero from './sections/Hero/Hero';
+import PracticeAreas from './sections/PracticeAreas/PracticeAreas';
+import Testimonials from './sections/Testimonials/Testimonials';
 
-const Home = () => {
-  return (
-    <HomeContainer>
-      <Header />
-      <main id="conteudo-principal">
-        <Hero />
-        <About />
-        <PracticeAreas />
-        <Differentials />
-        <Testimonials />
-        <Contact />
-      </main>
-      <Footer />
-      <FloatingWhatsApp />
-    </HomeContainer>
-  );
-};
+const Home = () => (
+  <>
+    <Header />
+    <main id="conteudo-principal">
+      <Hero />
+      <About />
+      <PracticeAreas />
+      <Differentials />
+      <Testimonials />
+      <Faq />
+      <Contact />
+    </main>
+    <Footer />
+    <FloatingWhatsApp />
+  </>
+);
 
 export default Home;

@@ -1,92 +1,43 @@
 import styled from 'styled-components';
 
-export const DiffSection = styled.section`
-  padding: ${({ theme }) => theme.spacing['5xl']} 0;
-  background: ${({ theme }) => theme.colors.white};
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    padding: ${({ theme }) => theme.spacing['3xl']} 0;
-  }
-`;
-
-export const DiffGrid = styled.div`
+export const Wrapper = styled.div`
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: ${({ theme }) => theme.spacing.xl};
-  width: 100%;
-  max-width: ${({ theme }) => theme.maxWidth};
-  margin: 0 auto;
-  padding: 0 ${({ theme }) => theme.spacing.xl};
+  grid-template-columns: 1fr 1fr;
+  gap: ${({ theme }) => theme.spacing['3xl']};
+  align-items: start;
 
   @media (max-width: ${({ theme }) => theme.breakpoints.desktop}) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
     grid-template-columns: 1fr;
-    padding: 0 ${({ theme }) => theme.spacing.md};
   }
 `;
 
-export const DiffItem = styled.div`
-  text-align: center;
-  padding: ${({ theme }) => theme.spacing['2xl']}
-    ${({ theme }) => theme.spacing.lg};
-  border-radius: ${({ theme }) => theme.radius.lg};
-  transition: all ${({ theme }) => theme.transitions.base};
-
-  &:hover {
-    background: ${({ theme }) => theme.colors.surface};
-    transform: translateY(-4px);
-  }
+export const List = styled.div`
+  border-top: 1px solid ${({ theme }) => theme.colors.onDarkLine};
 `;
 
-export const DiffIcon = styled.div`
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: linear-gradient(
-    135deg,
-    rgba(197, 165, 90, 0.1),
-    rgba(197, 165, 90, 0.05)
-  );
-  border: 2px solid ${({ theme }) => theme.colors.accentLighter};
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto ${({ theme }) => theme.spacing.lg};
-  transition: all ${({ theme }) => theme.transitions.base};
-
-  svg {
-    font-size: 1.75rem;
-    color: ${({ theme }) => theme.colors.accent};
-  }
-
-  ${DiffItem}:hover & {
-    background: linear-gradient(
-      135deg,
-      ${({ theme }) => theme.colors.accent},
-      ${({ theme }) => theme.colors.accentDark}
-    );
-    border-color: ${({ theme }) => theme.colors.accent};
-    box-shadow: ${({ theme }) => theme.shadows.gold};
-
-    svg {
-      color: ${({ theme }) => theme.colors.white};
-    }
-  }
+export const Item = styled.div`
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: ${({ theme }) => theme.spacing.md};
+  padding: ${({ theme }) => theme.spacing.xl} 0;
+  border-bottom: 1px solid ${({ theme }) => theme.colors.onDarkLine};
 `;
 
-export const DiffTitle = styled.h3`
-  font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: ${({ theme }) => theme.fontSizes.lg};
-  font-weight: ${({ theme }) => theme.fontWeights.bold};
-  color: ${({ theme }) => theme.colors.primary};
+export const ItemNumber = styled.span`
+  padding-top: 0.35rem;
+  font-size: ${({ theme }) => theme.fontSizes.xs};
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  letter-spacing: 0.08em;
+  color: ${({ theme }) => theme.colors.accentLight};
+`;
+
+export const ItemTitle = styled.h3`
   margin-bottom: ${({ theme }) => theme.spacing.sm};
+  font-size: ${({ theme }) => theme.fontSizes['2xl']};
+  color: ${({ theme }) => theme.colors.white};
 `;
 
-export const DiffDescription = styled.p`
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  color: ${({ theme }) => theme.colors.textMuted};
-  line-height: 1.7;
+export const ItemBody = styled.p`
+  max-width: 34rem;
+  font-size: ${({ theme }) => theme.fontSizes.base};
 `;

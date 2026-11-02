@@ -1,171 +1,84 @@
 import styled from 'styled-components';
 
-export const FooterContainer = styled.footer`
+export const FooterRoot = styled.footer`
   background: ${({ theme }) => theme.colors.primary};
-  color: ${({ theme }) => theme.colors.white};
-  padding: ${({ theme }) => theme.spacing['3xl']} 0 0;
+  color: ${({ theme }) => theme.colors.onDark};
+  padding-top: ${({ theme }) => theme.spacing['4xl']};
 `;
 
-export const FooterContent = styled.div`
-  width: 100%;
-  max-width: ${({ theme }) => theme.maxWidth};
-  margin: 0 auto;
-  padding: 0 ${({ theme }) => theme.spacing.xl};
+export const Grid = styled.div`
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: ${({ theme }) => theme.spacing['3xl']};
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: ${({ theme }) => theme.spacing['2xl']};
+  padding-bottom: ${({ theme }) => theme.spacing['3xl']};
 
-  @media (max-width: ${({ theme }) => theme.breakpoints.desktop}) {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
     grid-template-columns: 1fr;
-    padding: 0 ${({ theme }) => theme.spacing.md};
-    gap: ${({ theme }) => theme.spacing['2xl']};
   }
 `;
 
-export const FooterBrand = styled.div`
-  display: flex;
-  flex-direction: column;
-`;
-
-export const FooterLogo = styled.div`
-  display: flex;
-  align-items: center;
-  gap: ${({ theme }) => theme.spacing.sm};
-  margin-bottom: ${({ theme }) => theme.spacing.lg};
-`;
-
-export const FooterLogoIcon = styled.div`
-  width: 36px;
-  height: 36px;
-  border-radius: ${({ theme }) => theme.radius.md};
-  background: linear-gradient(
-    135deg,
-    ${({ theme }) => theme.colors.accent},
-    ${({ theme }) => theme.colors.accentDark}
-  );
-  display: flex;
-  align-items: center;
-  justify-content: center;
+export const Brand = styled.p`
   font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: ${({ theme }) => theme.fontSizes.lg};
-  font-weight: ${({ theme }) => theme.fontWeights.bold};
+  font-size: ${({ theme }) => theme.fontSizes['2xl']};
   color: ${({ theme }) => theme.colors.white};
 `;
 
-export const FooterLogoName = styled.span`
-  font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: ${({ theme }) => theme.fontSizes.lg};
-  font-weight: ${({ theme }) => theme.fontWeights.bold};
+export const Description = styled.p`
+  max-width: 28rem;
+  margin-top: ${({ theme }) => theme.spacing.md};
+  font-size: ${({ theme }) => theme.fontSizes.base};
 `;
 
-export const FooterDescription = styled.p`
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  color: rgba(255, 255, 255, 0.6);
-  line-height: 1.7;
-  margin-bottom: ${({ theme }) => theme.spacing.xl};
-  max-width: 360px;
-`;
-
-export const FooterSocials = styled.div`
+export const Socials = styled.div`
   display: flex;
   gap: ${({ theme }) => theme.spacing.md};
+  margin-top: ${({ theme }) => theme.spacing.lg};
+  font-size: 1.35rem;
+
+  a {
+    line-height: 0;
+    transition: color ${({ theme }) => theme.transitions.fast};
+
+    &:hover {
+      color: ${({ theme }) => theme.colors.accentLight};
+    }
+  }
 `;
 
-export const FooterSocialLink = styled.a`
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+export const Column = styled.div`
   display: flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(255, 255, 255, 0.7);
-  text-decoration: none;
-  transition: background ${({ theme }) => theme.transitions.base},
-    border-color ${({ theme }) => theme.transitions.base},
-    color ${({ theme }) => theme.transitions.base},
-    transform ${({ theme }) => theme.transitions.base};
-
-  svg {
-    font-size: 1.125rem;
-  }
-
-  &:hover {
-    background: ${({ theme }) => theme.colors.accent};
-    border-color: ${({ theme }) => theme.colors.accent};
-    color: ${({ theme }) => theme.colors.white};
-    transform: translateY(-2px);
-  }
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing.sm};
+  font-size: ${({ theme }) => theme.fontSizes.base};
 `;
 
-export const FooterColumn = styled.div``;
-
-export const FooterColumnTitle = styled.h4`
-  font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: ${({ theme }) => theme.fontSizes.base};
-  font-weight: ${({ theme }) => theme.fontWeights.bold};
-  color: ${({ theme }) => theme.colors.white};
-  margin-bottom: ${({ theme }) => theme.spacing.lg};
-  position: relative;
-
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -8px;
-    left: 0;
-    width: 24px;
-    height: 2px;
-    background: ${({ theme }) => theme.colors.accent};
-    border-radius: ${({ theme }) => theme.radius.full};
-  }
+export const ColumnTitle = styled.h3`
+  margin-bottom: ${({ theme }) => theme.spacing.sm};
+  font-family: ${({ theme }) => theme.fonts.body};
+  font-size: ${({ theme }) => theme.fontSizes.xs};
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.colors.accentLight};
 `;
 
 export const FooterLink = styled.a`
-  display: block;
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  color: rgba(255, 255, 255, 0.6);
-  text-decoration: none;
-  padding: ${({ theme }) => theme.spacing.xs} 0;
-  transition: color ${({ theme }) => theme.transitions.base};
+  transition: color ${({ theme }) => theme.transitions.fast};
 
   &:hover {
-    color: ${({ theme }) => theme.colors.accentLight};
+    color: ${({ theme }) => theme.colors.white};
   }
 `;
 
-export const FooterBottom = styled.div`
-  margin-top: ${({ theme }) => theme.spacing['3xl']};
+export const Bottom = styled.div`
+  border-top: 1px solid ${({ theme }) => theme.colors.onDarkLine};
   padding: ${({ theme }) => theme.spacing.lg} 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: ${({ theme }) => theme.fontSizes.xs};
 `;
 
-export const FooterBottomContent = styled.div`
-  width: 100%;
-  max-width: ${({ theme }) => theme.maxWidth};
-  margin: 0 auto;
-  padding: 0 ${({ theme }) => theme.spacing.xl};
+export const BottomInner = styled.div`
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    flex-direction: column;
-    gap: ${({ theme }) => theme.spacing.sm};
-    padding: 0 ${({ theme }) => theme.spacing.md};
-  }
-`;
-
-export const FooterCopy = styled.p`
-  font-size: ${({ theme }) => theme.fontSizes.xs};
-  color: rgba(255, 255, 255, 0.4);
-`;
-
-export const FooterOab = styled.p`
-  font-size: ${({ theme }) => theme.fontSizes.xs};
-  color: rgba(255, 255, 255, 0.4);
+  gap: ${({ theme }) => theme.spacing.sm};
 `;

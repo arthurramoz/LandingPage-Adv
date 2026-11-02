@@ -1,79 +1,70 @@
+'use client';
+
+import { useState } from 'react';
 import { Icon } from '@iconify/react';
+import { Container, Section } from '@/components/ui/Layout/styles';
+import SectionHeading from '@/components/ui/SectionHeading/SectionHeading';
+import { TESTIMONIALS } from '@/data/content';
 import {
-  SectionTitle,
-  SectionSubtitle,
-  GoldDivider,
-} from '@/components/Shared/styles';
-import {
-  TestimonialsSection,
-  TestimonialsGrid,
-  TestimonialCard,
-  TestimonialQuote,
-  TestimonialText,
-  TestimonialAuthor,
-  TestimonialAvatar,
-  TestimonialAuthorInfo,
-  TestimonialName,
-  TestimonialRole,
-  TestimonialStars,
+  Author,
+  Controls,
+  ControlButton,
+  Counter,
+  Footer,
+  Quote,
+  Wrapper,
 } from './styles';
 
-const TESTIMONIALS = [
-  {
-    text: 'A Dra. Solange foi fundamental na resolução do meu caso. Atendimento impecável, sempre disponível para tirar dúvidas e com uma dedicação que raramente se encontra.',
-    name: 'Maria Carolina S.',
-    role: 'Cliente — Direito de Família',
-    initials: 'MC',
-  },
-  {
-    text: 'Profissionalismo e competência definem o trabalho dela. Conseguiu resolver uma questão trabalhista que eu já considerava perdida. Recomendo de olhos fechados.',
-    name: 'João Pedro R.',
-    role: 'Cliente — Direito Trabalhista',
-    initials: 'JP',
-  },
-  {
-    text: 'Excelente advogada! Me senti acolhida desde o primeiro contato. Ela explica tudo de forma clara e conduz o processo com muita segurança e transparência.',
-    name: 'Ana Beatriz L.',
-    role: 'Cliente — Direito Cível',
-    initials: 'AB',
-  },
-];
-
-const Stars = () => (
-  <TestimonialStars aria-label="Avaliação 5 estrelas">
-    {Array.from({ length: 5 }).map((_, i) => (
-      // eslint-disable-next-line react/no-array-index-key
-      <Icon key={i} icon="mdi:star" aria-hidden="true" />
-    ))}
-  </TestimonialStars>
-);
-
 const Testimonials = () => {
-  return (
-    <TestimonialsSection id="depoimentos">
-      <SectionTitle>O Que Nossos Clientes Dizem</SectionTitle>
-      <GoldDivider />
-      <SectionSubtitle>
-        A confiança dos nossos clientes é o nosso maior reconhecimento.
-      </SectionSubtitle>
+  const [current, setCurrent] = useState(0);
+  const total = TESTIMONIALS.length;
+  const testimonial = TESTIMONIALS[current];
 
-      <TestimonialsGrid>
-        {TESTIMONIALS.map(testimonial => (
-          <TestimonialCard key={testimonial.name}>
-            <TestimonialQuote>&ldquo;</TestimonialQuote>
-            <Stars />
-            <TestimonialText>{testimonial.text}</TestimonialText>
-            <TestimonialAuthor>
-              <TestimonialAvatar>{testimonial.initials}</TestimonialAvatar>
-              <TestimonialAuthorInfo>
-                <TestimonialName>{testimonial.name}</TestimonialName>
-                <TestimonialRole>{testimonial.role}</TestimonialRole>
-              </TestimonialAuthorInfo>
-            </TestimonialAuthor>
-          </TestimonialCard>
-        ))}
-      </TestimonialsGrid>
-    </TestimonialsSection>
+  const go = (step: number) =>
+    setCurrent(prev => (prev + step + total) % total);
+
+  return (
+    <Section id="depoimentos">
+      <Container>
+        <Wrapper>
+          <SectionHeading
+            eyebrow="Depoimentos"
+            title="A confiança dos clientes é o nosso maior reconhecimento."
+          />
+
+          <figure aria-live="polite">
+            <Quote>{testimonial.text}</Quote>
+            <Author>
+              <strong>{testimonial.name}</strong>
+              <span>{testimonial.role}</span>
+            </Author>
+          </figure>
+        </Wrapper>
+
+        <Footer>
+          <Counter>
+            {String(current + 1).padStart(2, '0')} /{' '}
+            {String(total).padStart(2, '0')}
+          </Counter>
+          <Controls>
+            <ControlButton
+              type="button"
+              aria-label="Depoimento anterior"
+              onClick={() => go(-1)}
+            >
+              <Icon icon="mdi:arrow-left" aria-hidden="true" />
+            </ControlButton>
+            <ControlButton
+              type="button"
+              aria-label="Próximo depoimento"
+              onClick={() => go(1)}
+            >
+              <Icon icon="mdi:arrow-right" aria-hidden="true" />
+            </ControlButton>
+          </Controls>
+        </Footer>
+      </Container>
+    </Section>
   );
 };
 

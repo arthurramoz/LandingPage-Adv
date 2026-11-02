@@ -1,151 +1,88 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
+import Button from '@/components/ui/Button/Button';
+import { NAV_ITEMS, SITE } from '@/data/site';
+import { useBodyLock } from '@/hooks/useBodyLock';
+import { useScrolled } from '@/hooks/useScrolled';
 import {
-  HeaderContainer,
-  HeaderContent,
+  CloseButton,
+  Drawer,
+  DrawerLink,
+  HeaderBar,
+  HeaderInner,
   Logo,
-  LogoIcon,
-  LogoText,
-  LogoName,
-  LogoSubtext,
+  LogoSegment,
+  MenuButton,
   Nav,
   NavLink,
-  CtaButton,
-  MobileMenuButton,
-  MobileNav,
-  MobileNavOverlay,
-  MobileNavClose,
-  MobileNavLink,
-  MobileCtaButton,
 } from './styles';
 
-const NAV_ITEMS = [
-  { label: 'Início', href: '#inicio' },
-  { label: 'Sobre', href: '#sobre' },
-  { label: 'Áreas de Atuação', href: '#areas' },
-  { label: 'Diferenciais', href: '#diferenciais' },
-  { label: 'Depoimentos', href: '#depoimentos' },
-  { label: 'Contato', href: '#contato' },
-];
-
 const Header = () => {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const scrolled = useScrolled();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useBodyLock(menuOpen);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const closeMobile = useCallback(() => {
-    setMobileOpen(false);
-  }, []);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && mobileOpen) {
-        closeMobile();
-      }
-    };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mobileOpen, closeMobile]);
+  }, []);
 
-  const handleNavClick = useCallback(
-    (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-      e.preventDefault();
-      const element = document.querySelector(href);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-      closeMobile();
-    },
-    [closeMobile],
-  );
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <>
-      <HeaderContainer $scrolled={scrolled}>
-        <HeaderContent>
-          <Logo
-            href="#inicio"
-            $scrolled={scrolled}
-            onClick={e => handleNavClick(e, '#inicio')}
-            aria-label="Dra. Solange Advocacia - Ir para o início"
-          >
-            <LogoIcon>S</LogoIcon>
-            <LogoText>
-              <LogoName $scrolled={scrolled}>Dra. Solange</LogoName>
-              <LogoSubtext $scrolled={scrolled}>Advocacia</LogoSubtext>
-            </LogoText>
+      <HeaderBar $solid={scrolled}>
+        <HeaderInner>
+          <Logo href="#inicio" aria-label={`${SITE.name}, ir para o início`}>
+            {SITE.name}
+            <LogoSegment>{SITE.segment}</LogoSegment>
           </Logo>
 
-          <Nav aria-label="Navegação Principal">
+          <Nav aria-label="Navegação principal">
             {NAV_ITEMS.map(item => (
-              <NavLink
-                key={item.href}
-                href={item.href}
-                $scrolled={scrolled}
-                onClick={e => handleNavClick(e, item.href)}
-              >
+              <NavLink key={item.href} href={item.href}>
                 {item.label}
               </NavLink>
             ))}
           </Nav>
 
-          <CtaButton
-            href="#contato"
-            $scrolled={scrolled}
-            onClick={e => handleNavClick(e, '#contato')}
-          >
-            Agende sua Consulta
-          </CtaButton>
+          <Button href="#contato" variant="light">
+            Agendar consulta
+          </Button>
 
-          <MobileMenuButton
-            $scrolled={scrolled}
+          <MenuButton
             type="button"
-            onClick={() => setMobileOpen(true)}
-            aria-label="Abrir menu de navegação"
-            aria-expanded={mobileOpen}
+            aria-label="Abrir menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(true)}
           >
             <Icon icon="mdi:menu" aria-hidden="true" />
-          </MobileMenuButton>
-        </HeaderContent>
-      </HeaderContainer>
+          </MenuButton>
+        </HeaderInner>
+      </HeaderBar>
 
-      <MobileNavOverlay $open={mobileOpen} onClick={closeMobile} aria-hidden={!mobileOpen} />
-      <MobileNav $open={mobileOpen} aria-label="Menu móvel">
-        <MobileNavClose
-          type="button"
-          onClick={closeMobile}
-          aria-label="Fechar menu de navegação"
-        >
+      <Drawer $open={menuOpen} aria-hidden={!menuOpen} aria-label="Menu móvel">
+        <CloseButton type="button" aria-label="Fechar menu" onClick={closeMenu}>
           <Icon icon="mdi:close" aria-hidden="true" />
-        </MobileNavClose>
+        </CloseButton>
 
         {NAV_ITEMS.map(item => (
-          <MobileNavLink
-            key={item.href}
-            href={item.href}
-            onClick={e => handleNavClick(e, item.href)}
-          >
+          <DrawerLink key={item.href} href={item.href} onClick={closeMenu}>
             {item.label}
-          </MobileNavLink>
+          </DrawerLink>
         ))}
 
-        <MobileCtaButton
-          href="#contato"
-          onClick={e => handleNavClick(e, '#contato')}
-        >
-          Agende sua Consulta
-        </MobileCtaButton>
-      </MobileNav>
+        <Button href="#contato" variant="light" onClick={closeMenu}>
+          Agendar consulta
+        </Button>
+      </Drawer>
     </>
   );
 };

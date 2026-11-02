@@ -1,23 +1,29 @@
+import type { Metadata, Viewport } from 'next';
+import { DM_Sans, Lora } from 'next/font/google';
 import Providers from '@/components/Providers/Providers';
-import type { Metadata } from 'next';
-import { Inter, Playfair_Display } from 'next/font/google';
+import { SITE } from '@/data/site';
 
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-dm-sans',
+  weight: ['400', '500', '600'],
   display: 'swap',
 });
 
-const playfair = Playfair_Display({
+const lora = Lora({
   subsets: ['latin'],
-  variable: '--font-playfair',
+  variable: '--font-lora',
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
   display: 'swap',
 });
+
+const TITLE = `${SITE.name} | Advocacia e Assessoria Jurídica`;
 
 export const metadata: Metadata = {
-  title: 'Dra. Solange | Advocacia e Assessoria Jurídica',
+  title: TITLE,
   description:
-    'Advocacia especializada com atendimento humanizado. Dra. Solange oferece assessoria jurídica de excelência em Direito de Família, Trabalhista, Cível, Previdenciário e Imobiliário.',
+    'Advocacia especializada com atendimento humanizado. Assessoria jurídica em Direito de Família, Trabalhista, Cível, Consumidor, Imobiliário e Previdenciário.',
   keywords: [
     'advogada',
     'advocacia',
@@ -26,27 +32,25 @@ export const metadata: Metadata = {
     'direito trabalhista',
     'direito cível',
     'direito previdenciário',
-    'Dra. Solange',
+    SITE.name,
   ],
-  authors: [{ name: 'Dra. Solange' }],
+  authors: [{ name: SITE.name }],
   icons: {
-    icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-    ],
+    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
     shortcut: '/favicon.svg',
     apple: '/favicon.svg',
   },
   openGraph: {
-    title: 'Dra. Solange | Advocacia e Assessoria Jurídica',
+    title: TITLE,
     description:
       'Advocacia especializada com atendimento humanizado e excelência jurídica.',
     type: 'website',
     locale: 'pt_BR',
-    siteName: 'Dra. Solange Advocacia',
+    siteName: `${SITE.name} Advocacia`,
   },
 };
 
-export const viewport = {
+export const viewport: Viewport = {
   themeColor: '#1B2A4A',
   width: 'device-width',
   initialScale: 1,
@@ -56,19 +60,17 @@ const RootLayout = ({
   children,
 }: Readonly<{
   children: React.ReactNode;
-}>) => {
-  return (
-    <html lang="pt-BR">
-      <body className={`${inter.variable} ${playfair.variable}`}>
-        <Providers>
-          <a href="#conteudo-principal" className="sr-skip-link">
-            Pular para o conteúdo principal
-          </a>
-          {children}
-        </Providers>
-      </body>
-    </html>
-  );
-};
+}>) => (
+  <html lang="pt-BR">
+    <body className={`${dmSans.variable} ${lora.variable}`}>
+      <Providers>
+        <a href="#conteudo-principal" className="sr-skip-link">
+          Pular para o conteúdo principal
+        </a>
+        {children}
+      </Providers>
+    </body>
+  </html>
+);
 
 export default RootLayout;

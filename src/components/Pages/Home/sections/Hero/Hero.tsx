@@ -1,116 +1,81 @@
 import Image from 'next/image';
 import { Icon } from '@iconify/react';
-import { Button, ButtonOutline } from '@/components/Shared/styles';
+import Button from '@/components/ui/Button/Button';
+import { Container } from '@/components/ui/Layout/styles';
+import { PRACTICE_AREAS } from '@/data/practiceAreas';
 import {
-  HeroSection,
-  HeroOverlay,
-  HeroPattern,
-  HeroContent,
-  HeroTextArea,
-  HeroTag,
-  HeroTitle,
-  HeroHighlight,
-  HeroDescription,
-  HeroActions,
-  HeroImageArea,
-  HeroImageWrapper,
-  HeroDecoration,
-  HeroScrollIndicator,
+  Actions,
+  Content,
+  Description,
+  FooterBar,
+  FooterNote,
+  HeroRoot,
+  Inner,
+  Media,
+  QuickLinks,
+  ScrollHint,
+  Tagline,
+  Text,
+  Title,
 } from './styles';
 
-const Hero = () => {
-  const handleScroll = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+const QUICK_LINKS = PRACTICE_AREAS.slice(0, 2);
 
-  return (
-    <HeroSection id="inicio">
-      <HeroOverlay />
-      <HeroPattern />
+const Hero = () => (
+  <HeroRoot id="inicio">
+    <Container>
+      <Inner>
+        <Content>
+          <Text>
+            <Title>Defesa jurídica com ética, cuidado e precisão.</Title>
+            <Description>
+              Assessoria jurídica personalizada, com atendimento humanizado.
+              Cada caso é conduzido com estratégia, clareza e total
+              transparência, do primeiro contato ao resultado.
+            </Description>
+            <Actions>
+              <Button href="#areas" variant="light">
+                Áreas de atuação
+              </Button>
+              <Button href="#sobre" variant="outlineLight" arrow={false}>
+                Conheça a Dra. Solange
+              </Button>
+            </Actions>
+          </Text>
 
-      <HeroContent>
-        <HeroTextArea>
-          <HeroTag>
-            <Icon icon="mdi:scale-balance" aria-hidden="true" />
-            Advocacia de Excelência
-          </HeroTag>
+          <Tagline>Orientação séria para assuntos que importam.</Tagline>
+        </Content>
 
-          <HeroTitle>
-            Sua causa merece <HeroHighlight>dedicação</HeroHighlight> e{' '}
-            <HeroHighlight>excelência</HeroHighlight>
-          </HeroTitle>
+        <Media>
+          <Image
+            src="/img/hero-advogada.jpg"
+            alt="Dra. Solange, advogada, em seu escritório"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 45vw"
+          />
+        </Media>
+      </Inner>
 
-          <HeroDescription>
-            Assessoria jurídica personalizada com atendimento humanizado.
-            Defendemos seus direitos com compromisso, ética e a experiência que
-            o seu caso exige.
-          </HeroDescription>
-
-          <HeroActions>
-            <Button
-              as="a"
-              href="#contato"
-              onClick={(e: React.MouseEvent) => {
-                e.preventDefault();
-                handleScroll('#contato');
-              }}
-            >
-              <Icon icon="mdi:whatsapp" aria-hidden="true" />
-              Fale Conosco
-            </Button>
-            <ButtonOutline
-              as="a"
-              href="#areas"
-              onClick={(e: React.MouseEvent) => {
-                e.preventDefault();
-                handleScroll('#areas');
-              }}
-              style={{
-                color: 'rgba(255,255,255,0.9)',
-                borderColor: 'rgba(255,255,255,0.3)',
-              }}
-            >
-              Conheça nossas áreas
-            </ButtonOutline>
-          </HeroActions>
-        </HeroTextArea>
-
-        <HeroImageArea>
-          <div style={{ position: 'relative' }}>
-            <HeroImageWrapper>
-              <Image
-                src="/img/hero-advogada.jpg"
-                alt="Dra. Solange - Advogada e Assessora Jurídica"
-                width={380}
-                height={460}
-                priority
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  objectPosition: 'center top',
-                  display: 'block',
-                }}
-              />
-            </HeroImageWrapper>
-            <HeroDecoration />
-          </div>
-        </HeroImageArea>
-      </HeroContent>
-
-      <HeroScrollIndicator
-        type="button"
-        onClick={() => handleScroll('#sobre')}
-        aria-label="Rolar para a seção Sobre"
-      >
-        <span>Scroll</span>
-        <Icon icon="mdi:chevron-down" aria-hidden="true" />
-      </HeroScrollIndicator>
-    </HeroSection>
-  );
-};
+      <FooterBar>
+        <QuickLinks>
+          {QUICK_LINKS.map(area => (
+            <a key={area.title} href="#areas">
+              {area.title}
+              <Icon icon="mdi:arrow-right" aria-hidden="true" />
+            </a>
+          ))}
+        </QuickLinks>
+        <FooterNote>
+          Atendimento presencial em São Paulo e online em todo o Brasil.
+        </FooterNote>
+        <ScrollHint href="#sobre">
+          Role para baixo
+          <Icon icon="mdi:chevron-down" aria-hidden="true" />
+        </ScrollHint>
+      </FooterBar>
+    </Container>
+  </HeroRoot>
+);
 
 export default Hero;

@@ -10,51 +10,56 @@ export const theme = {
     accentLighter: '#E8DDB8',
     accentDark: '#A68A3E',
 
-    text: '#1A1A1A',
-    textMuted: '#5A5A5A',
-    textLight: '#8A8A8A',
+    text: '#141A24',
+    textMuted: '#3B4252',
+    textLight: '#5C6475',
 
     background: '#FAFAF8',
     surface: '#F2F0EB',
     surfaceAlt: '#E8E5DD',
     border: '#D6D3CC',
 
-    input: '#5A5A5A',
-    placeholder: '#9D9D9E',
+    input: '#141A24',
+    placeholder: '#7A8191',
 
     error: '#DE3737',
     success: '#2DAC3E',
     warning: '#F59E0B',
     info: '#3B82F6',
+    whatsapp: '#25D366',
+    whatsappDark: '#1EBE57',
 
     white: '#FFFFFF',
     black: '#000000',
-    overlay: 'rgba(27, 42, 74, 0.85)',
+
+    onDark: 'rgba(255, 255, 255, 0.9)',
+    onDarkLine: 'rgba(255, 255, 255, 0.18)',
+    overlay: 'rgba(27, 42, 74, 0.55)',
   },
 
   fonts: {
-    heading: "'Playfair Display', Georgia, serif",
-    body: "'Inter', -apple-system, sans-serif",
+    heading: "var(--font-lora), Georgia, 'Times New Roman', serif",
+    body: "var(--font-dm-sans), -apple-system, 'Segoe UI', sans-serif",
   },
 
   fontSizes: {
-    xs: '0.75rem',
-    sm: '0.875rem',
-    base: '1rem',
-    md: '1.125rem',
-    lg: '1.25rem',
+    xs: '0.875rem',
+    sm: '1rem',
+    base: '1.0625rem',
+    md: '1.1875rem',
+    lg: '1.3125rem',
     xl: '1.5rem',
-    '2xl': '2rem',
-    '3xl': '2.5rem',
-    '4xl': '3rem',
-    '5xl': '3.5rem',
+    '2xl': 'clamp(1.5rem, 2.2vw, 1.875rem)',
+    '3xl': 'clamp(2.125rem, 3.6vw, 3rem)',
+    '4xl': 'clamp(2.5rem, 4.5vw, 3.75rem)',
+    display: 'clamp(2.75rem, 5.4vw, 4.5rem)',
   },
 
   fontWeights: {
+    light: 400,
     regular: 400,
     medium: 500,
     semibold: 600,
-    bold: 700,
   },
 
   spacing: {
@@ -77,30 +82,30 @@ export const theme = {
     ultraWide: '1440px',
   },
 
-  shadows: {
-    sm: '0 1px 3px rgba(0, 0, 0, 0.08)',
-    md: '0 4px 12px rgba(0, 0, 0, 0.1)',
-    lg: '0 8px 24px rgba(0, 0, 0, 0.12)',
-    xl: '0 16px 48px rgba(0, 0, 0, 0.15)',
-    card: '0 2px 8px rgba(27, 42, 74, 0.06)',
-    cardHover: '0 8px 24px rgba(27, 42, 74, 0.12)',
-    gold: '0 4px 16px rgba(197, 165, 90, 0.3)',
-  },
-
   radius: {
-    sm: '0.25rem',
-    md: '0.5rem',
-    lg: '0.75rem',
-    xl: '1rem',
+    sm: '2px',
+    md: '4px',
     full: '9999px',
   },
 
   transitions: {
     fast: '0.15s ease',
     base: '0.25s ease',
-    slow: '0.4s ease',
-    spring: '0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+    slow: '0.5s ease',
+    smooth: '0.6s cubic-bezier(0.22, 1, 0.36, 1)',
   },
 
-  maxWidth: '1200px',
+  layout: {
+    maxWidth: '1240px',
+    headerHeight: '84px',
+  },
+
+  zIndex: {
+    base: 1,
+    header: 100,
+    overlay: 200,
+    drawer: 210,
+    floating: 90,
+    skipLink: 1000,
+  },
 } as const;
