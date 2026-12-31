@@ -6,11 +6,17 @@ export const ABOUT_HIGHLIGHTS: string[] = [
   'Orientação estratégica sobre o que realmente importa no seu caso.',
 ];
 
+const numberFormatter = new Intl.NumberFormat('pt-BR');
+const percentFormatter = new Intl.NumberFormat('pt-BR', { style: 'percent' });
+const twoDigitFormatter = new Intl.NumberFormat('pt-BR', {
+  minimumIntegerDigits: 2,
+});
+
 export const STATS: Stat[] = [
-  { value: '15+', label: 'Anos de experiência' },
-  { value: '1.200+', label: 'Casos resolvidos' },
-  { value: '98%', label: 'Clientes satisfeitos' },
-  { value: '06', label: 'Áreas de atuação' },
+  { value: `${numberFormatter.format(15)}+`, label: 'Anos de experiência' },
+  { value: `${numberFormatter.format(1200)}+`, label: 'Casos resolvidos' },
+  { value: percentFormatter.format(0.98), label: 'Clientes satisfeitos' },
+  { value: twoDigitFormatter.format(6), label: 'Áreas de atuação' },
 ];
 
 export const DIFFERENTIALS: Differential[] = [
@@ -58,7 +64,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Como funciona a primeira consulta?',
     answer:
-      'Você conta o seu caso, eu avalio a situação e explico os caminhos possíveis, prazos e custos envolvidos. O atendimento pode ser presencial ou online.',
+      'Você relata o seu caso, a Dra. Solange avalia a situação e explica os caminhos possíveis, prazos e custos envolvidos. O atendimento pode ser presencial ou online.',
   },
   {
     question: 'O que devo levar para a consulta?',
@@ -76,8 +82,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Os honorários são combinados de forma transparente e por escrito antes do início do trabalho, de acordo com a complexidade de cada caso.',
   },
   {
-    question: 'Atendem clientes de outras cidades?',
+    question: 'O atendimento cobre clientes de outras cidades?',
     answer:
-      'Sim. Além do atendimento presencial em São Paulo, realizo consultas e acompanhamento 100% online para todo o Brasil.',
+      'Sim. Além do atendimento presencial em São Paulo, há consultas e acompanhamento 100% online para todo o Brasil.',
   },
 ];

@@ -23,15 +23,16 @@ export const Card = styled.article`
   flex-direction: column;
   align-items: flex-start;
   gap: ${({ theme }) => theme.spacing.md};
+  min-width: 0;
   height: 100%;
   padding: ${({ theme }) => theme.spacing.xl};
-  border-top: 3px solid ${({ theme }) => theme.colors.border};
+  border-top: 3px solid ${({ theme }) => theme.colors.accent};
   background: ${({ theme }) => theme.colors.background};
-  transition: border-color ${({ theme }) => theme.transitions.base};
-
-  &:hover {
-    border-top-color: ${({ theme }) => theme.colors.accent};
-  }
+  overflow-wrap: break-word;
+  scroll-margin-top: calc(
+    ${({ theme }) => theme.layout.headerHeight} + 1.5rem +
+      env(safe-area-inset-top)
+  );
 
   > a {
     margin-top: auto;
@@ -42,6 +43,7 @@ export const Card = styled.article`
 export const CardNumber = styled.span`
   font-size: ${({ theme }) => theme.fontSizes.xs};
   font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.08em;
   color: ${({ theme }) => theme.colors.accentDark};
 `;

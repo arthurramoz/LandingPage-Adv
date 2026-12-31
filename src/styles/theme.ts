@@ -8,7 +8,7 @@ export const theme = {
     accent: '#C5A55A',
     accentLight: '#D4BC7C',
     accentLighter: '#E8DDB8',
-    accentDark: '#A68A3E',
+    accentDark: '#7D6423',
 
     text: '#141A24',
     textMuted: '#3B4252',
@@ -20,14 +20,14 @@ export const theme = {
     border: '#D6D3CC',
 
     input: '#141A24',
-    placeholder: '#7A8191',
+    placeholder: '#646B7A',
 
-    error: '#DE3737',
-    success: '#2DAC3E',
-    warning: '#F59E0B',
-    info: '#3B82F6',
-    whatsapp: '#25D366',
-    whatsappDark: '#1EBE57',
+    error: '#C52828',
+    success: '#1B7A2B',
+    warning: '#B45309',
+    info: '#1D4ED8',
+    whatsapp: '#1B8742',
+    whatsappDark: '#166D35',
 
     white: '#FFFFFF',
     black: '#000000',
@@ -86,6 +86,13 @@ export const theme = {
     sm: '2px',
     md: '4px',
     full: '9999px',
+  },
+
+  shadows: {
+    focusRing: '0 0 0 3px rgba(197, 165, 90, 0.55)',
+    focusInset: '0 2px 0 0 #1B2A4A',
+    focusError: '0 2px 0 0 #C52828',
+    floating: '0 4px 14px rgba(27, 135, 66, 0.35)',
   },
 
   transitions: {

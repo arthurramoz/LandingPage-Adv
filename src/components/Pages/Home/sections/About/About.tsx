@@ -51,10 +51,9 @@ const About = () => (
                 e o comprometimento que cada caso exige.
               </p>
               <p>
-                Acreditamos que cada cliente merece atendimento personalizado,
-                com escuta ativa e soluções jurídicas sob medida, combinando
-                experiência sólida com uma abordagem moderna e humanizada do
-                Direito.
+                Cada cliente recebe atendimento personalizado, com escuta ativa
+                e soluções jurídicas sob medida, combinando experiência sólida
+                com uma abordagem moderna e humanizada do Direito.
               </p>
             </Body>
             <div>

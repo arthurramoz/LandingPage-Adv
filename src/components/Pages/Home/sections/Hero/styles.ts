@@ -4,7 +4,9 @@ export const HeroRoot = styled.section`
   display: flex;
   flex-direction: column;
   min-height: 100svh;
-  padding-top: ${({ theme }) => theme.layout.headerHeight};
+  padding-top: calc(
+    ${({ theme }) => theme.layout.headerHeight} + env(safe-area-inset-top)
+  );
   background: ${({ theme }) => theme.colors.primary};
   color: ${({ theme }) => theme.colors.onDark};
 

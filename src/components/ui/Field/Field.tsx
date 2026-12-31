@@ -13,12 +13,14 @@ const Field = ({ id, label, error, children }: FieldProps) => (
   <FieldRoot>
     <Label htmlFor={id}>{label}</Label>
     {children}
-    {error && (
-      <ErrorMessage role="alert">
-        <Icon icon="mdi:alert-circle-outline" aria-hidden="true" />
-        {error}
-      </ErrorMessage>
-    )}
+    <ErrorMessage id={`${id}-error`} aria-live="polite">
+      {error && (
+        <>
+          <Icon icon="mdi:alert-circle-outline" aria-hidden="true" />
+          {error}
+        </>
+      )}
+    </ErrorMessage>
   </FieldRoot>
 );
 

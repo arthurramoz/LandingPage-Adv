@@ -60,7 +60,7 @@ const Hero = () => (
       <FooterBar>
         <QuickLinks>
           {QUICK_LINKS.map(area => (
-            <a key={area.title} href="#areas">
+            <a key={area.slug} href={`#area-${area.slug}`}>
               {area.title}
               <Icon icon="mdi:arrow-right" aria-hidden="true" />
             </a>

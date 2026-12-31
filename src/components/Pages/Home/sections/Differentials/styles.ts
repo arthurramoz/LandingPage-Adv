@@ -11,22 +11,31 @@ export const Wrapper = styled.div`
   }
 `;
 
-export const List = styled.div`
+export const List = styled.ol`
   border-top: 1px solid ${({ theme }) => theme.colors.onDarkLine};
 `;
 
-export const Item = styled.div`
+export const Item = styled.li`
+  border-bottom: 1px solid ${({ theme }) => theme.colors.onDarkLine};
+`;
+
+export const ItemRow = styled.div`
   display: grid;
   grid-template-columns: 3rem 1fr;
   gap: ${({ theme }) => theme.spacing.md};
   padding: ${({ theme }) => theme.spacing.xl} 0;
-  border-bottom: 1px solid ${({ theme }) => theme.colors.onDarkLine};
+`;
+
+export const ItemContent = styled.div`
+  min-width: 0;
+  overflow-wrap: break-word;
 `;
 
 export const ItemNumber = styled.span`
   padding-top: 0.35rem;
   font-size: ${({ theme }) => theme.fontSizes.xs};
   font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.08em;
   color: ${({ theme }) => theme.colors.accentLight};
 `;

@@ -10,6 +10,7 @@ export interface SocialLink {
 }
 
 export interface PracticeArea {
+  slug: string;
   title: string;
   description: string;
 }

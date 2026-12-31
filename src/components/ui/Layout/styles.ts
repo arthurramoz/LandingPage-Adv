@@ -4,10 +4,24 @@ export const Container = styled.div`
   width: 100%;
   max-width: ${({ theme }) => theme.layout.maxWidth};
   margin: 0 auto;
-  padding: 0 ${({ theme }) => theme.spacing['2xl']};
+  padding-left: max(
+    ${({ theme }) => theme.spacing['2xl']},
+    env(safe-area-inset-left)
+  );
+  padding-right: max(
+    ${({ theme }) => theme.spacing['2xl']},
+    env(safe-area-inset-right)
+  );
 
   @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    padding: 0 ${({ theme }) => theme.spacing.lg};
+    padding-left: max(
+      ${({ theme }) => theme.spacing.lg},
+      env(safe-area-inset-left)
+    );
+    padding-right: max(
+      ${({ theme }) => theme.spacing.lg},
+      env(safe-area-inset-right)
+    );
   }
 `;
 

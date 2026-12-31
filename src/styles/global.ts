@@ -9,7 +9,16 @@ export const GlobalStyle = createGlobalStyle`
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: ${({ theme }) => theme.layout.headerHeight};
+    scroll-padding-top: calc(
+      ${({ theme }) => theme.layout.headerHeight} + env(safe-area-inset-top)
+    );
+    scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
   }
 
   body {
@@ -56,6 +65,16 @@ export const GlobalStyle = createGlobalStyle`
   button, input, select, textarea {
     font: inherit;
     color: inherit;
+    outline: none;
+  }
+
+  a, button, input, select, textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(197, 165, 90, 0.25);
+  }
+
+  a {
+    outline: none;
   }
 
   button {
@@ -69,8 +88,15 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   :focus-visible {
-    outline: 2px solid ${({ theme }) => theme.colors.accent};
-    outline-offset: 3px;
+    outline: none;
+    box-shadow: ${({ theme }) => theme.shadows.focusRing};
+  }
+
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
   }
 
   ::selection {
@@ -79,26 +105,32 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   .sr-skip-link {
-    position: absolute;
-    top: -100px;
-    left: 1.5rem;
+    position: fixed;
+    top: calc(1rem + env(safe-area-inset-top));
+    left: calc(1.5rem + env(safe-area-inset-left));
     z-index: ${({ theme }) => theme.zIndex.skipLink};
     padding: 0.75rem 1.5rem;
+    border: 2px solid ${({ theme }) => theme.colors.primary};
+    border-radius: ${({ theme }) => theme.radius.sm};
     background: ${({ theme }) => theme.colors.white};
     color: ${({ theme }) => theme.colors.primary};
     font-weight: ${({ theme }) => theme.fontWeights.medium};
-    transition: top 0.2s ease;
+    transform: translateY(calc(-100% - 2rem));
+    transition: transform 0.2s ease;
 
-    &:focus {
-      top: 1rem;
+    &:focus,
+    &:focus-visible {
+      transform: translateY(0);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
       scroll-behavior: auto !important;
     }
   }

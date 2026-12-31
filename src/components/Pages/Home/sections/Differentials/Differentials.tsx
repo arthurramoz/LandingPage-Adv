@@ -2,7 +2,16 @@ import { Container, Section } from '@/components/ui/Layout/styles';
 import Reveal from '@/components/ui/Reveal/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading/SectionHeading';
 import { DIFFERENTIALS } from '@/data/content';
-import { Item, ItemBody, ItemNumber, ItemTitle, List, Wrapper } from './styles';
+import {
+  Item,
+  ItemBody,
+  ItemContent,
+  ItemNumber,
+  ItemRow,
+  ItemTitle,
+  List,
+  Wrapper,
+} from './styles';
 
 const Differentials = () => (
   <Section id="diferenciais" $tone="dark">
@@ -12,20 +21,24 @@ const Differentials = () => (
           tone="light"
           eyebrow="Diferenciais"
           title="Valores que fazem a diferença em cada caso."
-          description="Nosso compromisso é oferecer um serviço jurídico de excelência, com princípios que orientam cada decisão."
+          description="Serviço jurídico de excelência, guiado por princípios claros em cada decisão."
         />
 
         <List>
           {DIFFERENTIALS.map((item, index) => (
-            <Reveal key={item.title} delay={index * 80}>
-              <Item>
-                <ItemNumber>{String(index + 1).padStart(2, '0')}</ItemNumber>
-                <div>
-                  <ItemTitle>{item.title}</ItemTitle>
-                  <ItemBody>{item.description}</ItemBody>
-                </div>
-              </Item>
-            </Reveal>
+            <Item key={item.title}>
+              <Reveal delay={index * 80}>
+                <ItemRow>
+                  <ItemNumber aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </ItemNumber>
+                  <ItemContent>
+                    <ItemTitle>{item.title}</ItemTitle>
+                    <ItemBody>{item.description}</ItemBody>
+                  </ItemContent>
+                </ItemRow>
+              </Reveal>
+            </Item>
           ))}
         </List>
       </Wrapper>

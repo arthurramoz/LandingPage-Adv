@@ -29,7 +29,19 @@ export const FormRow = styled.div`
 
 export const Success = styled.p`
   font-size: ${({ theme }) => theme.fontSizes.sm};
+  font-weight: ${({ theme }) => theme.fontWeights.medium};
   color: ${({ theme }) => theme.colors.success};
+`;
+
+export const PopupNotice = styled.p`
+  font-size: ${({ theme }) => theme.fontSizes.sm};
+  color: ${({ theme }) => theme.colors.text};
+`;
+
+export const FallbackLink = styled.a`
+  color: ${({ theme }) => theme.colors.primary};
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  border-radius: ${({ theme }) => theme.radius.sm};
 `;
 
 export const FormNote = styled.p`

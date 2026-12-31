@@ -16,7 +16,7 @@ const Faq = () => (
           <SectionHeading
             eyebrow="Dúvidas frequentes"
             title="Respostas para as perguntas mais comuns."
-            description="Ainda tem dúvidas? Fale diretamente comigo."
+            description="Ainda tem dúvidas? Fale diretamente com a Dra. Solange."
           />
           <div>
             <Button
@@ -24,7 +24,7 @@ const Faq = () => (
               target="_blank"
               rel="noopener noreferrer"
             >
-              Fazer uma pergunta
+              Tirar dúvida no WhatsApp
             </Button>
           </div>
         </Aside>

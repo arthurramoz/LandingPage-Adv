@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
 import { Container, Section } from '@/components/ui/Layout/styles';
 import SectionHeading from '@/components/ui/SectionHeading/SectionHeading';
@@ -18,10 +18,32 @@ import {
 const Testimonials = () => {
   const [current, setCurrent] = useState(0);
   const total = TESTIMONIALS.length;
+
+  useEffect(() => {
+    if (total === 0) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const param = params.get('depoimento');
+    if (param === null) return;
+
+    const parsed = Number(param) - 1;
+    if (Number.isInteger(parsed) && parsed >= 0 && parsed < total) {
+      setCurrent(parsed);
+    }
+  }, [total]);
+
+  if (total === 0) return null;
+
   const testimonial = TESTIMONIALS[current];
 
-  const go = (step: number) =>
-    setCurrent(prev => (prev + step + total) % total);
+  const go = (step: number) => {
+    const next = (current + step + total) % total;
+    setCurrent(next);
+
+    const url = new URL(window.location.href);
+    url.searchParams.set('depoimento', String(next + 1));
+    window.history.replaceState(null, '', url.toString());
+  };
 
   return (
     <Section id="depoimentos">
@@ -29,10 +51,10 @@ const Testimonials = () => {
         <Wrapper>
           <SectionHeading
             eyebrow="Depoimentos"
-            title="A confiança dos clientes é o nosso maior reconhecimento."
+            title="A confiança dos clientes é o maior reconhecimento."
           />
 
-          <figure aria-live="polite">
+          <figure aria-live="polite" aria-atomic="true">
             <Quote>{testimonial.text}</Quote>
             <Author>
               <strong>{testimonial.name}</strong>

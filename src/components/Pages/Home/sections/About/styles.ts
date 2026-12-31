@@ -114,6 +114,7 @@ export const StatValue = styled.p`
   font-family: ${({ theme }) => theme.fonts.heading};
   font-size: ${({ theme }) => theme.fontSizes['4xl']};
   font-weight: ${({ theme }) => theme.fontWeights.light};
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   color: ${({ theme }) => theme.colors.primary};
 `;

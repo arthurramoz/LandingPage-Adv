@@ -14,21 +14,27 @@ import {
   Socials,
 } from './styles';
 
-const Footer = () => {
-  const year = new Date().getFullYear();
+interface FooterProps {
+  currentYear: number;
+}
 
-  return (
-    <FooterRoot>
-      <Container>
-        <Grid>
-          <div>
-            <Brand>{SITE.name}</Brand>
-            <Description>
-              Advocacia comprometida com a justiça e com a defesa dos seus
-              direitos. Atendimento humanizado e soluções jurídicas eficientes.
-            </Description>
+const ACTIVE_SOCIALS = SOCIAL_LINKS.filter(
+  social => social.href && social.href !== '#',
+);
+
+const Footer = ({ currentYear }: FooterProps) => (
+  <FooterRoot>
+    <Container>
+      <Grid>
+        <div>
+          <Brand translate="no">{SITE.name}</Brand>
+          <Description>
+            Advocacia comprometida com a justiça e com a defesa dos seus
+            direitos. Atendimento humanizado e soluções jurídicas eficientes.
+          </Description>
+          {ACTIVE_SOCIALS.length > 0 && (
             <Socials>
-              {SOCIAL_LINKS.map(social => (
+              {ACTIVE_SOCIALS.map(social => (
                 <a
                   key={social.label}
                   href={social.href}
@@ -40,44 +46,45 @@ const Footer = () => {
                 </a>
               ))}
             </Socials>
-          </div>
+          )}
+        </div>
 
-          <Column>
-            <ColumnTitle>Navegação</ColumnTitle>
-            {NAV_ITEMS.map(item => (
-              <FooterLink key={item.href} href={item.href}>
-                {item.label}
+        <Column as="nav" aria-label="Navegação do rodapé">
+          <ColumnTitle>Navegação</ColumnTitle>
+          {NAV_ITEMS.map(item => (
+            <FooterLink key={item.href} href={item.href}>
+              {item.label}
+            </FooterLink>
+          ))}
+        </Column>
+
+        <Column>
+          <ColumnTitle>Contato</ColumnTitle>
+          {CONTACT_INFO.map(info =>
+            info.href ? (
+              <FooterLink key={info.label} href={info.href}>
+                {info.value}
               </FooterLink>
-            ))}
-          </Column>
+            ) : (
+              <span key={info.label}>{info.value}</span>
+            ),
+          )}
+        </Column>
+      </Grid>
+    </Container>
 
-          <Column>
-            <ColumnTitle>Contato</ColumnTitle>
-            {CONTACT_INFO.map(info =>
-              info.href ? (
-                <FooterLink key={info.label} href={info.href}>
-                  {info.value}
-                </FooterLink>
-              ) : (
-                <span key={info.label}>{info.value}</span>
-              ),
-            )}
-          </Column>
-        </Grid>
+    <Bottom>
+      <Container>
+        <BottomInner>
+          <span>
+            &copy; {currentYear} <span translate="no">{SITE.name}</span>. Todos
+            os direitos reservados.
+          </span>
+          <span>{SITE.oab}</span>
+        </BottomInner>
       </Container>
-
-      <Bottom>
-        <Container>
-          <BottomInner>
-            <span>
-              &copy; {year} {SITE.name}. Todos os direitos reservados.
-            </span>
-            <span>{SITE.oab}</span>
-          </BottomInner>
-        </Container>
-      </Bottom>
-    </FooterRoot>
-  );
-};
+    </Bottom>
+  </FooterRoot>
+);
 
 export default Footer;

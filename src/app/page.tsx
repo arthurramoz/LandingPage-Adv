@@ -1,7 +1,9 @@
 import Home from '@/components/Pages/Home/Home';
 
 const HomePage = () => {
-  return <Home />;
+  const currentYear = new Date().getFullYear();
+
+  return <Home currentYear={currentYear} />;
 };
 
 export default HomePage;

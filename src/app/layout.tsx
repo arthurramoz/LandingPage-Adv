@@ -69,6 +69,7 @@ export const viewport: Viewport = {
   themeColor: '#1B2A4A',
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
 };
 
 const RootLayout = ({
@@ -77,6 +78,13 @@ const RootLayout = ({
   children: React.ReactNode;
 }>) => (
   <html lang="pt-BR">
+    <head>
+      <link
+        rel="preconnect"
+        href="https://api.iconify.design"
+        crossOrigin="anonymous"
+      />
+    </head>
     <body className={`${dmSans.variable} ${lora.variable}`}>
       <Providers>
         <a href="#conteudo-principal" className="sr-skip-link">

@@ -59,6 +59,7 @@ export const Footer = styled.div`
 
 export const Counter = styled.span`
   font-size: ${({ theme }) => theme.fontSizes.xs};
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.14em;
   color: ${({ theme }) => theme.colors.textMuted};
 `;
@@ -76,14 +77,7 @@ export const ControlButton = styled.button`
   height: 2.75rem;
   border: 1px solid ${({ theme }) => theme.colors.primary};
   border-radius: ${({ theme }) => theme.radius.sm};
+  background: ${({ theme }) => theme.colors.background};
   font-size: 1.1rem;
   color: ${({ theme }) => theme.colors.primary};
-  transition:
-    background ${({ theme }) => theme.transitions.base},
-    color ${({ theme }) => theme.transitions.base};
-
-  &:hover {
-    background: ${({ theme }) => theme.colors.primary};
-    color: ${({ theme }) => theme.colors.white};
-  }
 `;

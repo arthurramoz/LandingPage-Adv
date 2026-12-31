@@ -11,16 +11,28 @@ export interface ContactFormData {
 export const OTHER_AREA = 'Outra questão jurídica';
 
 export const contactSchema = yup.object({
-  name: yup.string().required('Por favor, informe seu nome completo.'),
+  name: yup.string().trim().required('Informe seu nome completo.'),
   phone: yup
     .string()
-    .required('Informe um número de telefone ou WhatsApp para contato.'),
+    .required('Informe um telefone ou WhatsApp com DDD, ex.: (11) 99999-9999.')
+    .test(
+      'phone-digits',
+      'Informe um telefone válido com DDD (10 ou 11 dígitos), ex.: (11) 99999-9999.',
+      value => {
+        const digits = (value ?? '').replace(/\D/g, '');
+        return digits.length >= 10 && digits.length <= 13;
+      },
+    ),
   email: yup
     .string()
-    .email('Informe um email válido.')
-    .required('O email é obrigatório para retorno formal.'),
+    .trim()
+    .email('Informe um email válido, como nome@exemplo.com.')
+    .required('Informe seu email para retorno formal.'),
   area: yup.string().required('Selecione uma área jurídica.'),
-  message: yup.string().required('Descreva brevemente o seu caso ou dúvida.'),
+  message: yup
+    .string()
+    .trim()
+    .required('Descreva brevemente o seu caso ou dúvida.'),
 });
 
 export const buildContactMessage = (data: ContactFormData) =>

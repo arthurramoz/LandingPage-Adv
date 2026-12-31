@@ -11,10 +11,14 @@ import Hero from './sections/Hero/Hero';
 import PracticeAreas from './sections/PracticeAreas/PracticeAreas';
 import Testimonials from './sections/Testimonials/Testimonials';
 
-const Home = () => (
+interface HomeProps {
+  currentYear: number;
+}
+
+const Home = ({ currentYear }: HomeProps) => (
   <>
     <Header />
-    <main id="conteudo-principal">
+    <main id="conteudo-principal" tabIndex={-1}>
       <Hero />
       <About />
       <PracticeAreas />
@@ -23,7 +27,7 @@ const Home = () => (
       <Faq />
       <Contact />
     </main>
-    <Footer />
+    <Footer currentYear={currentYear} />
     <FloatingWhatsApp />
   </>
 );
