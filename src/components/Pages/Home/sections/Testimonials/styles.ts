@@ -76,7 +76,7 @@ export const Card = styled.article<{ $featured: boolean }>`
 
 export const CardText = styled.p`
   margin-top: ${({ theme }) => theme.spacing.md};
-  font-size: ${({ theme }) => theme.fontSizes.sm};
+  font-size: ${({ theme }) => theme.fontSizes.md};
   line-height: 1.65;
   color: ${({ theme }) => theme.colors.text};
 `;

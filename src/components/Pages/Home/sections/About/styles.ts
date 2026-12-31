@@ -100,8 +100,8 @@ export const FeatureList = styled.ul`
   list-style: disc;
 
   li {
-    font-size: ${({ theme }) => theme.fontSizes.sm};
-    line-height: 1.55;
+    font-size: ${({ theme }) => theme.fontSizes.md};
+    line-height: 1.6;
     color: ${({ theme }) => theme.colors.textMuted};
   }
 `;

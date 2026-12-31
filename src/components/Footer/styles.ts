@@ -57,10 +57,9 @@ export const Statement = styled.p`
 
 export const DirectoryGrid = styled.div`
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) minmax(
-      0,
-      1.2fr
-    ) minmax(0, 1.3fr);
+  grid-template-columns:
+    minmax(0, 1.1fr) minmax(0, 0.9fr) minmax(0, 1.2fr)
+    minmax(0, 1.3fr);
   gap: ${({ theme }) => theme.spacing.xl};
   padding-bottom: ${({ theme }) => theme.spacing['2xl']};
 

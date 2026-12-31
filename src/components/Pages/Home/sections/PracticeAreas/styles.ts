@@ -43,8 +43,8 @@ export const Card = styled.article`
   flex-direction: column;
   justify-content: space-between;
   gap: ${({ theme }) => theme.spacing.xl};
-  min-height: 248px;
-  padding: ${({ theme }) => theme.spacing.lg};
+  min-height: 276px;
+  padding: ${({ theme }) => theme.spacing.xl};
   border-radius: ${({ theme }) => theme.radius.panel};
   background: ${({ theme }) => theme.colors.paper2};
   scroll-margin-top: calc(

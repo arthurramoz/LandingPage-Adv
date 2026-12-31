@@ -32,7 +32,7 @@ export const BackgroundLayer = styled.div`
 
   img {
     object-fit: cover;
-    object-position: 62% 18%;
+    object-position: 68% 18%;
   }
 `;
 
@@ -43,13 +43,15 @@ export const ScrimLayer = styled.div`
     linear-gradient(
       90deg,
       ${({ theme }) => theme.colors.scrimEnd} 0%,
-      ${({ theme }) => theme.colors.scrimMid} 46%,
-      ${({ theme }) => theme.colors.scrimLight} 100%
+      ${({ theme }) => theme.colors.scrimMid} 44%,
+      ${({ theme }) => theme.colors.scrimLight} 76%,
+      transparent 100%
     ),
     linear-gradient(
       180deg,
       ${({ theme }) => theme.colors.scrimMid} 0%,
-      transparent 28%,
+      transparent 24%,
+      transparent 68%,
       ${({ theme }) => theme.colors.scrimEnd} 100%
     );
 `;
@@ -87,8 +89,8 @@ export const Title = styled.h1`
 
 export const Description = styled.p`
   max-width: 44ch;
-  font-size: ${({ theme }) => theme.fontSizes.md};
-  line-height: 1.55;
+  font-size: ${({ theme }) => theme.fontSizes.lead};
+  line-height: 1.5;
   color: ${({ theme }) => theme.colors.onInk};
 `;
 
@@ -98,7 +100,7 @@ export const WidgetCard = styled.aside`
   gap: ${({ theme }) => theme.spacing.md};
   justify-self: end;
   width: 100%;
-  max-width: 380px;
+  max-width: 440px;
   padding: ${({ theme }) => theme.spacing.lg};
   border: ${({ theme }) => theme.rules.hair} solid
     ${({ theme }) => theme.colors.glassBorder};
@@ -134,8 +136,8 @@ export const WidgetStepButton = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border: ${({ theme }) => theme.rules.hair} solid
     ${({ theme }) => theme.colors.glassBorder};
   border-radius: ${({ theme }) => theme.radius.pill};
@@ -156,12 +158,12 @@ export const WidgetPill = styled.a`
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: 54px;
   padding: 0 ${({ theme }) => theme.spacing.lg};
   border-radius: ${({ theme }) => theme.radius.pill};
   background: ${({ theme }) => theme.colors.primary};
   color: ${({ theme }) => theme.colors.plate};
-  font-size: ${({ theme }) => theme.fontSizes.sm};
+  font-size: ${({ theme }) => theme.fontSizes.md};
   font-weight: ${({ theme }) => theme.fontWeights.medium};
   text-align: center;
 

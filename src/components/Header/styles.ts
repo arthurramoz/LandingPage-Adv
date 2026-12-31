@@ -82,7 +82,7 @@ export const Nav = styled.nav`
 export const NavLink = styled.a`
   display: inline-flex;
   align-items: center;
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 ${({ theme }) => theme.spacing.md};
   border: ${({ theme }) => theme.rules.hair} solid
     ${({ theme }) => theme.colors.glassBorder};
@@ -110,7 +110,7 @@ export const HeaderActions = styled.div`
   gap: ${({ theme }) => theme.spacing.sm};
 
   > a {
-    min-height: 40px;
+    min-height: 44px;
     padding: 0 ${({ theme }) => theme.spacing.lg};
 
     @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {

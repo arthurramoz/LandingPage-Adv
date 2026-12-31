@@ -16,17 +16,15 @@ export const ShowcaseGrid = styled.div`
   }
 `;
 
-export const MediaBox = styled.div<{ $zoom?: boolean }>`
+export const MediaBox = styled.div`
   position: relative;
-  min-height: 460px;
+  min-height: 480px;
   border-radius: ${({ theme }) => theme.radius.card};
   overflow: hidden;
   background: ${({ theme }) => theme.colors.paper2};
 
   img {
     object-fit: cover;
-    transform: ${({ $zoom }) => ($zoom ? 'scale(1.24)' : 'none')};
-    transform-origin: 62% 24%;
   }
 
   @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {

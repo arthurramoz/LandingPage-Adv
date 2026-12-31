@@ -26,7 +26,6 @@ interface ShowcaseSlide {
   image: string;
   imageAlt: string;
   imagePosition: string;
-  zoom?: boolean;
   mode: 'detailed' | 'checklist';
   items: { icon: string; title: string; detail?: string }[];
 }
@@ -37,8 +36,7 @@ const SLIDES: ShowcaseSlide[] = [
     lead: 'Comunicação direta e segura com a Dra. Solange, de onde você estiver, sem perder o acolhimento humano.',
     image: '/img/about-advogada.jpg',
     imageAlt: 'Dra. Solange analisando documentos jurídicos em seu escritório',
-    imagePosition: '58% 12%',
-    zoom: true,
+    imagePosition: '50% 25%',
     mode: 'detailed',
     items: [
       {
@@ -100,11 +98,12 @@ const ServiceShowcase = () => {
 
   return (
     <ShowcaseGrid>
-      <MediaBox $zoom={Boolean(slide.zoom)}>
+      <MediaBox>
         <Image
           src={slide.image}
           alt={slide.imageAlt}
           fill
+          quality={95}
           sizes="(max-width: 60rem) 100vw, 48vw"
           style={{ objectPosition: slide.imagePosition }}
         />

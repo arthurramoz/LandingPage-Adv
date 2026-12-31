@@ -45,6 +45,7 @@ const Hero = () => {
           alt=""
           fill
           priority
+          quality={95}
           fetchPriority="high"
           sizes="100vw"
         />

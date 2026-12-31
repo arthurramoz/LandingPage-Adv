@@ -24,7 +24,13 @@ const Differentials = () => {
   return (
     <ShowcaseRoot id="diferenciais">
       <BackgroundMedia aria-hidden="true">
-        <Image src="/img/about-advogada.jpg" alt="" fill sizes="100vw" />
+        <Image
+          src="/img/about-advogada.jpg"
+          alt=""
+          fill
+          quality={90}
+          sizes="100vw"
+        />
         <Scrim />
       </BackgroundMedia>
 

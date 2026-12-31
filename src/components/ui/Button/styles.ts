@@ -52,9 +52,9 @@ const base = css<StyleProps>`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: ${({ theme }) => theme.spacing.sm};
+  gap: ${({ theme }) => theme.spacing.md};
   width: ${({ $fullWidth }) => ($fullWidth ? '100%' : 'auto')};
-  min-height: 48px;
+  min-height: 54px;
   padding: 0
     ${({ theme, $hasChevron }) =>
       $hasChevron ? theme.spacing.xs : theme.spacing.lg}
@@ -100,8 +100,8 @@ export const ChevronBadge = styled.span<{ $variant: ButtonVariant }>`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   border-radius: ${({ theme }) => theme.radius.pill};
   background: ${({ theme, $variant }) =>
     $variant === 'solid' ? theme.colors.plate : theme.colors.primary};

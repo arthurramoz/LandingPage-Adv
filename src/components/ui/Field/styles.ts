@@ -15,16 +15,16 @@ export const Label = styled.label`
 
 const control = css`
   width: 100%;
-  min-height: 48px;
+  min-height: 54px;
   padding: ${({ theme }) => theme.spacing.sm} ${({ theme }) => theme.spacing.md};
   border: ${({ theme }) => theme.rules.hair} solid
     ${({ theme }) => theme.colors.ruleStrong};
   border-radius: ${({ theme }) => theme.radius.input};
   background-color: ${({ theme }) => theme.colors.paper};
   color: ${({ theme }) => theme.colors.text};
-  font-size: ${({ theme }) => theme.fontSizes.md};
+  font-size: ${({ theme }) => theme.fontSizes.sm};
   font-weight: ${({ theme }) => theme.fontWeights.regular};
-  line-height: 1.4;
+  line-height: 1.45;
 
   &::placeholder {
     color: ${({ theme }) => theme.colors.textMuted};

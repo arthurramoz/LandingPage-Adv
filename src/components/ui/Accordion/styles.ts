@@ -83,7 +83,7 @@ export const Answer = styled.div`
 export const AnswerBody = styled.p`
   margin-left: calc(2rem + ${({ theme }) => theme.spacing.md});
   max-width: 58ch;
-  font-size: ${({ theme }) => theme.fontSizes.sm};
+  font-size: ${({ theme }) => theme.fontSizes.md};
   line-height: 1.65;
   color: ${({ theme }) => theme.colors.textMuted};
 
