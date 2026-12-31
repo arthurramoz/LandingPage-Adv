@@ -3,73 +3,76 @@ import styled from 'styled-components';
 export const HeaderBar = styled.header<{ $solid: boolean }>`
   position: fixed;
   inset: 0 0 auto 0;
-  z-index: ${({ theme }) => theme.zIndex.header};
+  z-index: ${({ theme }) => theme.zIndex.stickyNav};
   padding-top: env(safe-area-inset-top);
   background: ${({ theme, $solid }) =>
-    $solid ? theme.colors.primary : 'transparent'};
-  border-bottom: 1px solid ${({ theme }) => theme.colors.onDarkLine};
-  transition: background ${({ theme }) => theme.transitions.slow};
+    $solid ? theme.colors.headerBg : 'transparent'};
+  backdrop-filter: ${({ $solid }) => ($solid ? 'blur(14px)' : 'none')};
+  border-bottom: ${({ theme, $solid }) =>
+    $solid
+      ? `${theme.rules.hair} solid ${theme.colors.ruleOnInk}`
+      : `${theme.rules.hair} solid transparent`};
+  transition: background-color ${({ theme }) => theme.transitions.short};
 `;
 
 export const HeaderInner = styled.div`
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: ${({ theme }) => theme.spacing.xl};
+  gap: ${({ theme }) => theme.spacing.lg};
   height: ${({ theme }) => theme.layout.headerHeight};
   width: 100%;
-  max-width: ${({ theme }) => theme.layout.maxWidth};
-  margin: 0 auto;
+  max-width: ${({ theme }) => theme.layout.container};
+  margin-inline: auto;
   padding-left: max(
-    ${({ theme }) => theme.spacing['2xl']},
+    ${({ theme }) => theme.layout.gutter},
     env(safe-area-inset-left)
   );
   padding-right: max(
-    ${({ theme }) => theme.spacing['2xl']},
+    ${({ theme }) => theme.layout.gutter},
     env(safe-area-inset-right)
   );
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    padding-left: max(
-      ${({ theme }) => theme.spacing.lg},
-      env(safe-area-inset-left)
-    );
-    padding-right: max(
-      ${({ theme }) => theme.spacing.lg},
-      env(safe-area-inset-right)
-    );
-  }
-
-  > a:last-of-type {
-    @media (max-width: ${({ theme }) => theme.breakpoints.desktop}) {
-      display: none;
-    }
-  }
 `;
 
 export const Logo = styled.a`
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: ${({ theme }) => theme.fontSizes.xl};
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing.sm};
+  font-family: ${({ theme }) => theme.fonts.display};
+  font-size: ${({ theme }) => theme.fontSizes.lg};
   font-weight: ${({ theme }) => theme.fontWeights.medium};
-  letter-spacing: -0.01em;
-  color: ${({ theme }) => theme.colors.white};
+  letter-spacing: -0.015em;
+  color: ${({ theme }) => theme.colors.plate};
+  white-space: nowrap;
+  border-radius: ${({ theme }) => theme.radius.input};
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: ${({ theme }) => theme.shadows.focus};
+  }
+`;
+
+export const LogoDivider = styled.span`
+  color: ${({ theme }) => theme.colors.accentOnInk};
+  font-weight: ${({ theme }) => theme.fontWeights.regular};
 `;
 
 export const LogoSegment = styled.span`
-  font-family: ${({ theme }) => theme.fonts.body};
-  font-size: 0.75rem;
-  font-weight: ${({ theme }) => theme.fontWeights.medium};
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: ${({ theme }) => theme.colors.accentLight};
+  font-family: ${({ theme }) => theme.fonts.display};
+  font-size: ${({ theme }) => theme.fontSizes.md};
+  font-weight: ${({ theme }) => theme.fontWeights.regular};
+  color: ${({ theme }) => theme.colors.onInk};
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    display: none;
+  }
 `;
 
 export const Nav = styled.nav`
   display: flex;
-  gap: ${({ theme }) => theme.spacing.xl};
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing.xs};
 
   @media (max-width: ${({ theme }) => theme.breakpoints.desktop}) {
     display: none;
@@ -77,87 +80,171 @@ export const Nav = styled.nav`
 `;
 
 export const NavLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 ${({ theme }) => theme.spacing.md};
+  border: ${({ theme }) => theme.rules.hair} solid
+    ${({ theme }) => theme.colors.glassBorder};
+  border-radius: ${({ theme }) => theme.radius.pill};
+  background: ${({ theme }) => theme.colors.glass};
+  backdrop-filter: blur(12px);
   font-size: ${({ theme }) => theme.fontSizes.sm};
   font-weight: ${({ theme }) => theme.fontWeights.medium};
-  color: ${({ theme }) => theme.colors.white};
-  border-radius: ${({ theme }) => theme.radius.sm};
-`;
+  color: ${({ theme }) => theme.colors.plate};
+  white-space: nowrap;
 
-export const MenuButton = styled.button`
-  display: none;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  border-radius: ${({ theme }) => theme.radius.sm};
-  font-size: 1.75rem;
-  line-height: 0;
-  color: ${({ theme }) => theme.colors.white};
+  &:focus-visible {
+    outline: none;
+    box-shadow: ${({ theme }) => theme.shadows.focus};
+  }
 
-  @media (max-width: ${({ theme }) => theme.breakpoints.desktop}) {
-    display: inline-flex;
+  &:active {
+    transform: translateY(1px);
   }
 `;
 
-export const Drawer = styled.div<{ $open: boolean }>`
-  position: fixed;
-  inset: 0;
-  z-index: ${({ theme }) => theme.zIndex.drawer};
+export const HeaderActions = styled.div`
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: ${({ theme }) => theme.spacing.xl};
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding-top: calc(
-    ${({ theme }) => theme.spacing['3xl']} + env(safe-area-inset-top)
-  );
-  padding-bottom: calc(
-    ${({ theme }) => theme.spacing['2xl']} + env(safe-area-inset-bottom)
-  );
-  padding-left: max(
-    ${({ theme }) => theme.spacing['2xl']},
-    env(safe-area-inset-left)
-  );
-  padding-right: max(
-    ${({ theme }) => theme.spacing['2xl']},
-    env(safe-area-inset-right)
-  );
-  background: ${({ theme }) => theme.colors.primary};
-  visibility: ${({ $open }) => ($open ? 'visible' : 'hidden')};
-  opacity: ${({ $open }) => ($open ? 1 : 0)};
-  transition:
-    opacity ${({ theme }) => theme.transitions.base},
-    visibility ${({ theme }) => theme.transitions.base};
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing.sm};
+
+  > a {
+    min-height: 40px;
+    padding: 0 ${({ theme }) => theme.spacing.lg};
+
+    @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+      display: none;
+    }
+  }
 `;
 
-export const DrawerNav = styled.nav`
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: ${({ theme }) => theme.spacing.lg};
-`;
-
-export const CloseButton = styled.button`
-  position: absolute;
-  top: calc(${({ theme }) => theme.spacing.lg} + env(safe-area-inset-top));
-  right: calc(${({ theme }) => theme.spacing.lg} + env(safe-area-inset-right));
+export const MenuButton = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  border-radius: ${({ theme }) => theme.radius.sm};
-  font-size: 1.75rem;
-  line-height: 0;
-  color: ${({ theme }) => theme.colors.white};
+  width: 44px;
+  height: 44px;
+  border: ${({ theme }) => theme.rules.hair} solid
+    ${({ theme }) => theme.colors.glassBorder};
+  border-radius: ${({ theme }) => theme.radius.pill};
+  background: ${({ theme }) => theme.colors.glass};
+  backdrop-filter: blur(12px);
+  color: ${({ theme }) => theme.colors.plate};
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: ${({ theme }) => theme.shadows.focus};
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
 `;
 
-export const DrawerLink = styled.a`
-  font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: ${({ theme }) => theme.fontSizes['3xl']};
-  font-weight: ${({ theme }) => theme.fontWeights.light};
-  color: ${({ theme }) => theme.colors.white};
-  border-radius: ${({ theme }) => theme.radius.sm};
+export const DropdownPanel = styled.div<{ $open: boolean }>`
+  position: absolute;
+  top: calc(100% + ${({ theme }) => theme.spacing.xs});
+  right: max(${({ theme }) => theme.layout.gutter}, env(safe-area-inset-right));
+  width: min(320px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 6.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing['2xs']};
+  padding: ${({ theme }) => theme.spacing.lg};
+  border: ${({ theme }) => theme.rules.hair} solid
+    ${({ theme }) => theme.colors.glassBorder};
+  border-radius: ${({ theme }) => theme.radius.card};
+  background: ${({ theme }) => theme.colors.glassDark};
+  backdrop-filter: blur(20px);
+  box-shadow: ${({ theme }) => theme.shadows.dropdown};
+  color: ${({ theme }) => theme.colors.plate};
+  visibility: ${({ $open }) => ($open ? 'visible' : 'hidden')};
+  opacity: ${({ $open }) => ($open ? 1 : 0)};
+  transform: translateY(${({ $open }) => ($open ? '0' : '-8px')});
+  transition:
+    opacity ${({ theme }) => theme.transitions.short},
+    transform ${({ theme }) => theme.transitions.short},
+    visibility ${({ theme }) => theme.transitions.short};
+`;
+
+export const DropdownHeader = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing.xs};
+  padding-bottom: ${({ theme }) => theme.spacing.sm};
+  border-bottom: ${({ theme }) => theme.rules.hair} solid
+    ${({ theme }) => theme.colors.ruleOnInk};
+`;
+
+export const DropdownAccordion = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 40px;
+  font-size: ${({ theme }) => theme.fontSizes.md};
+  font-weight: ${({ theme }) => theme.fontWeights.medium};
+  color: ${({ theme }) => theme.colors.plate};
+  border-radius: ${({ theme }) => theme.radius.input};
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: ${({ theme }) => theme.shadows.focus};
+  }
+`;
+
+export const DropdownAreas = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing['2xs']};
+  padding-left: ${({ theme }) => theme.spacing.sm};
+`;
+
+export const DropdownAreaLink = styled.a`
+  padding-block: ${({ theme }) => theme.spacing['2xs']};
+  font-size: ${({ theme }) => theme.fontSizes.sm};
+  color: ${({ theme }) => theme.colors.onInkMuted};
+  border-radius: ${({ theme }) => theme.radius.input};
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: ${({ theme }) => theme.shadows.focus};
+  }
+`;
+
+export const DropdownLink = styled.a`
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: ${({ theme }) => theme.fontSizes.md};
+  font-weight: ${({ theme }) => theme.fontWeights.medium};
+  color: ${({ theme }) => theme.colors.plate};
+  border-radius: ${({ theme }) => theme.radius.input};
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: ${({ theme }) => theme.shadows.focus};
+  }
+`;
+
+export const DropdownPhone = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing.xs};
+  margin-top: ${({ theme }) => theme.spacing.sm};
+  padding-top: ${({ theme }) => theme.spacing.md};
+  border-top: ${({ theme }) => theme.rules.hair} solid
+    ${({ theme }) => theme.colors.ruleOnInk};
+  font-size: ${({ theme }) => theme.fontSizes.sm};
+  font-weight: ${({ theme }) => theme.fontWeights.medium};
+  color: ${({ theme }) => theme.colors.accentOnInk};
+  border-radius: ${({ theme }) => theme.radius.input};
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: ${({ theme }) => theme.shadows.focus};
+  }
 `;

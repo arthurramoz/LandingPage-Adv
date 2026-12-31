@@ -20,9 +20,9 @@ const Home = ({ currentYear }: HomeProps) => (
     <Header />
     <main id="conteudo-principal" tabIndex={-1}>
       <Hero />
-      <About />
       <PracticeAreas />
       <Differentials />
+      <About />
       <Testimonials />
       <Faq />
       <Contact />

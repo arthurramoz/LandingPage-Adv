@@ -1,0 +1,127 @@
+:root {
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.375rem;
+  --text-display-s: clamp(2rem, 3vw + 0.5rem, 3rem);
+  --text-display: clamp(2.75rem, 4.5vw + 0.75rem, 4.5rem);
+  --text-section: clamp(2rem, 2.4vw + 0.75rem, 3rem);
+  --text-title: clamp(1.25rem, 0.7vw + 0.875rem, 1.5rem);
+  --text-lead: clamp(1.0625rem, 0.35vw + 0.95rem, 1.2rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  --container: 1380px;
+  --gutter: 56px;
+  --gap-columns: 28px;
+  --section-gap-s: 88px;
+  --section-gap: 112px;
+  --section-gap-l: 136px;
+  --header-height: 76px;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* Kept Brand Palette (Navy #1B2A4A + Gold #C5A55A/#7D6423 + Warm Paper #FAFAF8/#F2F0EB) */
+  --color-paper: oklch(98.8% 0.003 92);
+  --color-paper-2: oklch(95.4% 0.006 86);
+  --color-paper-3: oklch(92% 0.009 86);
+  --color-plate: oklch(99.8% 0.001 90);
+  --color-header-bg: oklch(21.5% 0.062 258 / 0.92);
+
+  --color-ink: oklch(24.5% 0.066 258);
+  --color-ink-dark: oklch(18.5% 0.052 258);
+  --color-ink-2: oklch(31.5% 0.07 257);
+  --color-ink-deep: oklch(20.5% 0.024 256);
+  --color-muted: oklch(46.5% 0.024 258);
+  --color-rule: oklch(88% 0.008 86);
+  --color-rule-strong: oklch(74% 0.015 256);
+  --color-rule-on-ink: oklch(98.4% 0.004 92 / 0.18);
+
+  --color-accent: oklch(51.5% 0.105 84);
+  --color-accent-on-ink: oklch(78.5% 0.108 85);
+  --color-accent-soft: oklch(90.5% 0.044 86);
+  --color-accent-ink: oklch(99.7% 0.002 90);
+  --color-focus: oklch(55% 0.14 82);
+
+  --color-glass: oklch(99% 0.004 90 / 0.16);
+  --color-glass-dark: oklch(18% 0.052 258 / 0.88);
+  --color-glass-border: oklch(99% 0.004 90 / 0.24);
+
+  --color-error: oklch(49% 0.185 26);
+  --color-success: oklch(48% 0.135 148);
+  --color-whatsapp: oklch(52% 0.145 152);
+  --color-on-ink: oklch(94.5% 0.006 90);
+  --color-on-ink-muted: oklch(78% 0.016 256);
+  --color-scrim-end: oklch(17% 0.055 258 / 0.9);
+  --color-scrim-mid: oklch(17% 0.055 258 / 0.56);
+  --color-scrim-light: oklch(17% 0.055 258 / 0.24);
+  --color-frame-outline: oklch(24.5% 0.066 258 / 0.09);
+
+  --font-display: var(--font-lora), Georgia, serif;
+  --font-body: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --display-weight: 500;
+  --tracking-display: -0.025em;
+
+  --radius-card: 14px;
+  --radius-panel: 10px;
+  --radius-input: 8px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --rule-bar: 2px;
+
+  --shadow-card:
+    0 1px 2px oklch(24.5% 0.05 258 / 0.05),
+    0 14px 36px -14px oklch(24.5% 0.06 258 / 0.12);
+  --shadow-dropdown: 0 24px 48px -12px oklch(15% 0.05 258 / 0.45);
+  --shadow-floating: 0 10px 26px -6px oklch(24.5% 0.06 258 / 0.32);
+  --shadow-focus: 0 0 0 2px var(--color-paper), 0 0 0 4px var(--color-focus);
+  --shadow-focus-inset: inset 0 0 0 2px var(--color-focus);
+  --shadow-focus-error: inset 0 0 0 2px var(--color-error);
+}
+
+@media (max-width: 60rem) {
+  :root {
+    --gutter: 24px;
+    --section-gap-s: 68px;
+    --section-gap: 84px;
+    --section-gap-l: 100px;
+  }
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --gutter: 16px;
+    --section-gap-s: 52px;
+    --section-gap: 64px;
+    --section-gap-l: 80px;
+    --gap-columns: 16px;
+  }
+}

@@ -1,12 +1,22 @@
 import styled from 'styled-components';
 
-export const StyledArrowLink = styled.a<{ $tone: 'dark' | 'light' }>`
+export const StyledLink = styled.a<{ $tone: 'dark' | 'light' }>`
   display: inline-flex;
   align-items: center;
-  gap: ${({ theme }) => theme.spacing.sm};
-  border-radius: ${({ theme }) => theme.radius.sm};
-  font-size: ${({ theme }) => theme.fontSizes.sm};
-  font-weight: ${({ theme }) => theme.fontWeights.medium};
+  min-height: 44px;
+  font-size: ${({ theme }) => theme.fontSizes.md};
+  font-weight: ${({ theme }) => theme.fontWeights.bold};
+  line-height: 1;
+  white-space: nowrap;
   color: ${({ theme, $tone }) =>
-    $tone === 'light' ? theme.colors.white : theme.colors.primary};
+    $tone === 'light' ? theme.colors.accentOnInk : theme.colors.accent};
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: ${({ theme }) => theme.shadows.focus};
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
 `;

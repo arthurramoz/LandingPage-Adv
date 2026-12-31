@@ -11,7 +11,7 @@ const FloatingWhatsApp = () => (
     rel="noopener noreferrer"
     aria-label="Falar com a Dra. Solange pelo WhatsApp"
   >
-    <Icon icon="mdi:whatsapp" aria-hidden="true" />
+    <Icon icon="mdi:whatsapp" width={24} height={24} aria-hidden="true" />
   </FloatingButton>
 );
 

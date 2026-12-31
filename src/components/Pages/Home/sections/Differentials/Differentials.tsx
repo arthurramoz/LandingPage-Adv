@@ -1,49 +1,67 @@
-import { Container, Section } from '@/components/ui/Layout/styles';
-import Reveal from '@/components/ui/Reveal/Reveal';
-import SectionHeading from '@/components/ui/SectionHeading/SectionHeading';
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import { Container } from '@/components/ui/Layout/styles';
 import { DIFFERENTIALS } from '@/data/content';
 import {
-  Item,
-  ItemBody,
-  ItemContent,
-  ItemNumber,
-  ItemRow,
-  ItemTitle,
-  List,
-  Wrapper,
+  BackgroundMedia,
+  BottomRow,
+  Caption,
+  Heading,
+  Inner,
+  PillarButton,
+  PillarIndex,
+  PillarList,
+  Scrim,
+  ShowcaseRoot,
 } from './styles';
 
-const Differentials = () => (
-  <Section id="diferenciais" $tone="dark">
-    <Container>
-      <Wrapper>
-        <SectionHeading
-          tone="light"
-          eyebrow="Diferenciais"
-          title="Valores que fazem a diferença em cada caso."
-          description="Serviço jurídico de excelência, guiado por princípios claros em cada decisão."
-        />
+const Differentials = () => {
+  const [active, setActive] = useState(0);
+  const current = DIFFERENTIALS[active];
 
-        <List>
-          {DIFFERENTIALS.map((item, index) => (
-            <Item key={item.title}>
-              <Reveal delay={index * 80}>
-                <ItemRow>
-                  <ItemNumber aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
-                  </ItemNumber>
-                  <ItemContent>
-                    <ItemTitle>{item.title}</ItemTitle>
-                    <ItemBody>{item.description}</ItemBody>
-                  </ItemContent>
-                </ItemRow>
-              </Reveal>
-            </Item>
-          ))}
-        </List>
-      </Wrapper>
-    </Container>
-  </Section>
-);
+  return (
+    <ShowcaseRoot id="diferenciais">
+      <BackgroundMedia aria-hidden="true">
+        <Image src="/img/about-advogada.jpg" alt="" fill sizes="100vw" />
+        <Scrim />
+      </BackgroundMedia>
+
+      <Container>
+        <Inner>
+          <Heading>A interseção entre ética e estratégia jurídica</Heading>
+
+          <BottomRow>
+            <PillarList role="tablist" aria-label="Diferenciais de atuação">
+              {DIFFERENTIALS.map((item, index) => {
+                const isActive = index === active;
+                return (
+                  <PillarButton
+                    key={item.title}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    $active={isActive}
+                    onClick={() => setActive(index)}
+                  >
+                    <PillarIndex $active={isActive} aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </PillarIndex>
+                    <span>{item.title}</span>
+                  </PillarButton>
+                );
+              })}
+            </PillarList>
+
+            <Caption role="tabpanel" aria-live="polite">
+              {current.description}
+            </Caption>
+          </BottomRow>
+        </Inner>
+      </Container>
+    </ShowcaseRoot>
+  );
+};
 
 export default Differentials;

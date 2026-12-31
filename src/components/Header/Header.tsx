@@ -3,50 +3,41 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@iconify/react';
 import Button from '@/components/ui/Button/Button';
+import { PRACTICE_AREAS } from '@/data/practiceAreas';
 import { NAV_ITEMS, SITE } from '@/data/site';
-import { useBodyLock } from '@/hooks/useBodyLock';
 import { useScrolled } from '@/hooks/useScrolled';
 import {
-  CloseButton,
-  Drawer,
-  DrawerLink,
-  DrawerNav,
+  DropdownAccordion,
+  DropdownAreaLink,
+  DropdownAreas,
+  DropdownHeader,
+  DropdownLink,
+  DropdownPanel,
+  DropdownPhone,
+  HeaderActions,
   HeaderBar,
   HeaderInner,
   Logo,
+  LogoDivider,
   LogoSegment,
   MenuButton,
   Nav,
   NavLink,
 } from './styles';
 
-const DRAWER_ID = 'mobile-menu-drawer';
-const FOCUSABLE_SELECTOR =
-  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const DRAWER_ID = 'site-nav-dropdown';
+const CENTER_NAV = NAV_ITEMS.slice(1, 5);
 
 const Header = () => {
-  const scrolled = useScrolled();
+  const scrolled = useScrolled(16);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [areasOpen, setAreasOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const drawerRef = useRef<HTMLDivElement>(null);
-  const wasOpenRef = useRef(false);
-
-  useBodyLock(menuOpen);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const drawer = drawerRef.current;
-    if (drawer) {
-      drawer.inert = !menuOpen;
-    }
-
-    if (menuOpen) {
-      wasOpenRef.current = true;
-      closeButtonRef.current?.focus();
-    } else if (wasOpenRef.current) {
-      wasOpenRef.current = false;
-      menuButtonRef.current?.focus();
-    }
+    const panel = panelRef.current;
+    if (panel) panel.inert = !menuOpen;
   }, [menuOpen]);
 
   useEffect(() => {
@@ -55,99 +46,131 @@ const Header = () => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMenuOpen(false);
-        return;
+        menuButtonRef.current?.focus();
       }
+    };
 
-      if (e.key !== 'Tab' || !drawerRef.current) return;
-
-      const focusables = Array.from(
-        drawerRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
-      );
-      if (focusables.length === 0) return;
-
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
+    const handleOutsideClick = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (
+        panelRef.current &&
+        !panelRef.current.contains(target) &&
+        menuButtonRef.current &&
+        !menuButtonRef.current.contains(target)
+      ) {
+        setMenuOpen(false);
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleOutsideClick);
+    };
   }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <>
-      <HeaderBar $solid={scrolled}>
-        <HeaderInner>
-          <Logo href="#inicio" aria-label={`${SITE.name}, ir para o início`}>
-            <span translate="no">{SITE.name}</span>
-            <LogoSegment>{SITE.segment}</LogoSegment>
-          </Logo>
+    <HeaderBar $solid={scrolled}>
+      <HeaderInner>
+        <Logo href="#inicio" aria-label={`${SITE.name}, ir para o início`}>
+          <span translate="no">{SITE.name}</span>
+          <LogoDivider aria-hidden="true">|</LogoDivider>
+          <LogoSegment>{SITE.segment}</LogoSegment>
+        </Logo>
 
-          <Nav aria-label="Navegação principal">
-            {NAV_ITEMS.map(item => (
-              <NavLink key={item.href} href={item.href}>
-                {item.label}
-              </NavLink>
-            ))}
-          </Nav>
+        <Nav aria-label="Navegação principal">
+          {CENTER_NAV.map(item => (
+            <NavLink key={item.href} href={item.href}>
+              {item.label}
+            </NavLink>
+          ))}
+        </Nav>
 
-          <Button href="#contato" variant="light">
+        <HeaderActions>
+          <Button href="#contato" variant="glass">
             Agendar consulta
           </Button>
 
           <MenuButton
             ref={menuButtonRef}
             type="button"
-            aria-label="Abrir menu"
+            aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={menuOpen}
             aria-controls={DRAWER_ID}
-            onClick={() => setMenuOpen(true)}
+            onClick={() => setMenuOpen(prev => !prev)}
           >
-            <Icon icon="mdi:menu" aria-hidden="true" />
+            <Icon
+              icon={menuOpen ? 'mdi:close' : 'mdi:equal'}
+              width={22}
+              height={22}
+              aria-hidden="true"
+            />
           </MenuButton>
-        </HeaderInner>
-      </HeaderBar>
+        </HeaderActions>
 
-      <Drawer
-        ref={drawerRef}
-        id={DRAWER_ID}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Menu móvel"
-        aria-hidden={!menuOpen}
-        $open={menuOpen}
-      >
-        <CloseButton
-          ref={closeButtonRef}
-          type="button"
-          aria-label="Fechar menu"
-          onClick={closeMenu}
+        <DropdownPanel
+          ref={panelRef}
+          id={DRAWER_ID}
+          role="dialog"
+          aria-label="Menu de navegação"
+          aria-hidden={!menuOpen}
+          $open={menuOpen}
         >
-          <Icon icon="mdi:close" aria-hidden="true" />
-        </CloseButton>
+          <DropdownHeader>
+            <DropdownAccordion
+              type="button"
+              aria-expanded={areasOpen}
+              onClick={() => setAreasOpen(prev => !prev)}
+            >
+              <span>Áreas de atuação</span>
+              <Icon
+                icon={areasOpen ? 'mdi:minus' : 'mdi:plus'}
+                width={18}
+                height={18}
+                aria-hidden="true"
+              />
+            </DropdownAccordion>
 
-        <DrawerNav aria-label="Navegação móvel">
-          {NAV_ITEMS.map(item => (
-            <DrawerLink key={item.href} href={item.href} onClick={closeMenu}>
+            {areasOpen && (
+              <DropdownAreas>
+                {PRACTICE_AREAS.map(area => (
+                  <DropdownAreaLink
+                    key={area.slug}
+                    href={`#area-${area.slug}`}
+                    onClick={closeMenu}
+                  >
+                    {area.title}
+                  </DropdownAreaLink>
+                ))}
+              </DropdownAreas>
+            )}
+          </DropdownHeader>
+
+          {NAV_ITEMS.filter(item => item.href !== '#areas').map(item => (
+            <DropdownLink key={item.href} href={item.href} onClick={closeMenu}>
               {item.label}
-            </DrawerLink>
+            </DropdownLink>
           ))}
-        </DrawerNav>
 
-        <Button href="#contato" variant="light" onClick={closeMenu}>
-          Agendar consulta
-        </Button>
-      </Drawer>
-    </>
+          <DropdownLink href="#contato" onClick={closeMenu}>
+            Contato
+          </DropdownLink>
+
+          <DropdownPhone href={`tel:+${SITE.phoneRaw}`} onClick={closeMenu}>
+            <Icon
+              icon="mdi:phone-outline"
+              width={18}
+              height={18}
+              aria-hidden="true"
+            />
+            <span>{SITE.phone}</span>
+          </DropdownPhone>
+        </DropdownPanel>
+      </HeaderInner>
+    </HeaderBar>
   );
 };
 

@@ -1,86 +1,159 @@
 import styled from 'styled-components';
 
 export const FooterRoot = styled.footer`
-  background: ${({ theme }) => theme.colors.primary};
-  color: ${({ theme }) => theme.colors.onDark};
-  padding-top: ${({ theme }) => theme.spacing['4xl']};
+  background: ${({ theme }) => theme.colors.primaryDark};
+  color: ${({ theme }) => theme.colors.onInk};
+  padding-top: ${({ theme }) => theme.spacing['2xl']};
   padding-bottom: env(safe-area-inset-bottom);
 `;
 
-export const Grid = styled.div`
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  gap: ${({ theme }) => theme.spacing['2xl']};
-  padding-bottom: ${({ theme }) => theme.spacing['3xl']};
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    grid-template-columns: 1fr;
-  }
+export const TopRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: ${({ theme }) => theme.spacing.md};
+  padding-bottom: ${({ theme }) => theme.spacing.xl};
 `;
 
 export const Brand = styled.p`
-  font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: ${({ theme }) => theme.fontSizes['2xl']};
-  color: ${({ theme }) => theme.colors.white};
+  font-family: ${({ theme }) => theme.fonts.display};
+  font-size: ${({ theme }) => theme.fontSizes.lg};
+  font-weight: ${({ theme }) => theme.fontWeights.medium};
+  color: ${({ theme }) => theme.colors.plate};
 `;
 
-export const Description = styled.p`
-  max-width: 28rem;
-  margin-top: ${({ theme }) => theme.spacing.md};
-  font-size: ${({ theme }) => theme.fontSizes.base};
+export const BackToTop = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing.xs};
+  min-height: 44px;
+  font-size: ${({ theme }) => theme.fontSizes.sm};
+  color: ${({ theme }) => theme.colors.onInkMuted};
+  border-radius: ${({ theme }) => theme.radius.input};
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: ${({ theme }) => theme.shadows.focus};
+  }
 `;
 
-export const Socials = styled.div`
+export const StatementBlock = styled.div`
   display: flex;
-  gap: ${({ theme }) => theme.spacing.md};
-  margin-top: ${({ theme }) => theme.spacing.lg};
-  font-size: 1.35rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: ${({ theme }) => theme.spacing.lg};
+  padding-bottom: ${({ theme }) => theme.spacing['2xl']};
+`;
 
-  a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    border-radius: ${({ theme }) => theme.radius.sm};
-    line-height: 0;
-    color: ${({ theme }) => theme.colors.accentLight};
+export const Statement = styled.p`
+  max-width: 24ch;
+  font-family: ${({ theme }) => theme.fonts.display};
+  font-size: ${({ theme }) => theme.fontSizes['3xl']};
+  font-weight: ${({ theme }) => theme.fontWeights.regular};
+  line-height: 1.15;
+  color: ${({ theme }) => theme.colors.plate};
+`;
+
+export const DirectoryGrid = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) minmax(
+      0,
+      1.2fr
+    ) minmax(0, 1.3fr);
+  gap: ${({ theme }) => theme.spacing.xl};
+  padding-bottom: ${({ theme }) => theme.spacing['2xl']};
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    grid-template-columns: minmax(0, 1fr);
   }
 `;
 
 export const Column = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${({ theme }) => theme.spacing.sm};
+  gap: ${({ theme }) => theme.spacing.xs};
   min-width: 0;
-  overflow-wrap: break-word;
-  font-size: ${({ theme }) => theme.fontSizes.base};
 `;
 
-export const ColumnTitle = styled.h2`
-  margin-bottom: ${({ theme }) => theme.spacing.sm};
-  font-family: ${({ theme }) => theme.fonts.body};
-  font-size: ${({ theme }) => theme.fontSizes.xs};
+export const ColumnHeading = styled.p`
+  margin-bottom: ${({ theme }) => theme.spacing.xs};
+  font-size: ${({ theme }) => theme.fontSizes.sm};
   font-weight: ${({ theme }) => theme.fontWeights.semibold};
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: ${({ theme }) => theme.colors.accentLight};
+  color: ${({ theme }) => theme.colors.plate};
 `;
 
 export const FooterLink = styled.a`
-  color: ${({ theme }) => theme.colors.white};
+  font-size: ${({ theme }) => theme.fontSizes.sm};
+  color: ${({ theme }) => theme.colors.onInkMuted};
+  line-height: 1.5;
+  border-radius: ${({ theme }) => theme.radius.input};
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: ${({ theme }) => theme.shadows.focus};
+  }
+`;
+
+export const MetaNote = styled.p`
+  font-size: ${({ theme }) => theme.fontSizes.sm};
+  line-height: 1.55;
+  color: ${({ theme }) => theme.colors.onInkMuted};
+`;
+
+export const ContactBox = styled.a`
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: ${({ theme }) => theme.spacing.xs} ${({ theme }) => theme.spacing.md};
+  border: ${({ theme }) => theme.rules.hair} solid
+    ${({ theme }) => theme.colors.ruleOnInk};
+  border-radius: ${({ theme }) => theme.radius.input};
+  background: ${({ theme }) => theme.colors.glass};
+  font-size: ${({ theme }) => theme.fontSizes.sm};
+  color: ${({ theme }) => theme.colors.plate};
   overflow-wrap: anywhere;
-  border-radius: ${({ theme }) => theme.radius.sm};
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: ${({ theme }) => theme.shadows.focus};
+  }
+`;
+
+export const Socials = styled.div`
+  display: flex;
+  gap: ${({ theme }) => theme.spacing.xs};
+  margin-top: ${({ theme }) => theme.spacing.xs};
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: ${({ theme }) => theme.rules.hair} solid
+      ${({ theme }) => theme.colors.ruleOnInk};
+    border-radius: ${({ theme }) => theme.radius.pill};
+    color: ${({ theme }) => theme.colors.plate};
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: ${({ theme }) => theme.shadows.focus};
+    }
+  }
 `;
 
 export const Bottom = styled.div`
-  border-top: 1px solid ${({ theme }) => theme.colors.onDarkLine};
-  padding: ${({ theme }) => theme.spacing.lg} 0;
+  border-top: ${({ theme }) => theme.rules.hair} solid
+    ${({ theme }) => theme.colors.ruleOnInk};
+  padding-top: ${({ theme }) => theme.spacing.lg};
+  padding-bottom: ${({ theme }) => theme.spacing['3xl']};
   font-size: ${({ theme }) => theme.fontSizes.xs};
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    padding-bottom: 5.5rem;
-  }
+  color: ${({ theme }) => theme.colors.onInkMuted};
 `;
 
 export const BottomInner = styled.div`
@@ -88,4 +161,8 @@ export const BottomInner = styled.div`
   flex-wrap: wrap;
   justify-content: space-between;
   gap: ${({ theme }) => theme.spacing.sm};
+
+  .num {
+    color: ${({ theme }) => theme.colors.accentOnInk};
+  }
 `;

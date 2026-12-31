@@ -1,89 +1,91 @@
-import Image from 'next/image';
+'use client';
+
+import { useState } from 'react';
 import { Icon } from '@iconify/react';
-import Button from '@/components/ui/Button/Button';
 import { Container, Section } from '@/components/ui/Layout/styles';
-import Reveal from '@/components/ui/Reveal/Reveal';
-import SectionHeading from '@/components/ui/SectionHeading/SectionHeading';
 import { ABOUT_HIGHLIGHTS, STATS } from '@/data/content';
+import ServiceShowcase from './ServiceShowcase/ServiceShowcase';
 import {
-  Body,
-  Grid,
-  Highlights,
-  ImageBlock,
-  ImageFrame,
+  BioColumn,
+  FeatureHeader,
+  FeatureList,
+  FeaturesBox,
+  OverviewGrid,
   StatItem,
   StatLabel,
   StatsGrid,
-  StatsRow,
-  StatsTitle,
   StatValue,
-  TextColumn,
+  Title,
 } from './styles';
 
-const About = () => (
-  <Section id="sobre">
-    <Container>
-      <Grid>
-        <Reveal>
-          <ImageBlock>
-            <ImageFrame>
-              <Image
-                src="/img/about-advogada.jpg"
-                alt="Dra. Solange analisando documentos em seu escritório"
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-              />
-            </ImageFrame>
-          </ImageBlock>
-        </Reveal>
+const OFFICE_FEATURES = [
+  ...ABOUT_HIGHLIGHTS,
+  'Atendimento presencial em São Paulo e consultoria 100% online em todo o Brasil.',
+  'Honorários claros, combinados por escrito antes do início de qualquer etapa.',
+  'Sigilo profissional integral e tratamento de dados conforme a LGPD.',
+];
 
-        <Reveal delay={120}>
-          <TextColumn>
-            <SectionHeading
-              eyebrow="Sobre"
-              title="Compromisso com a justiça e com você."
-            />
-            <Body>
-              <p>
-                Com mais de 15 anos de atuação, a Dra. Solange construiu uma
-                trajetória marcada pela dedicação aos seus clientes e pela busca
-                incansável por resultados justos. Atua com ética, transparência
-                e o comprometimento que cada caso exige.
-              </p>
-              <p>
-                Cada cliente recebe atendimento personalizado, com escuta ativa
-                e soluções jurídicas sob medida, combinando experiência sólida
-                com uma abordagem moderna e humanizada do Direito.
-              </p>
-            </Body>
-            <div>
-              <Button href="#contato">Agendar consulta</Button>
-            </div>
-            <Highlights>
-              {ABOUT_HIGHLIGHTS.map(item => (
-                <li key={item}>
-                  <Icon icon="mdi:check-circle-outline" aria-hidden="true" />
-                  {item}
-                </li>
+const About = () => {
+  const [featuresOpen, setFeaturesOpen] = useState(true);
+
+  return (
+    <Section id="sobre" $tone="paper" $gap="md">
+      <Container>
+        <OverviewGrid>
+          <div>
+            <Title>Um escritório jurídico moderno e próximo</Title>
+            <StatsGrid aria-label="Indicadores de atuação">
+              {STATS.map(stat => (
+                <StatItem key={stat.label}>
+                  <StatValue>{stat.value}</StatValue>
+                  <StatLabel>{stat.label}</StatLabel>
+                </StatItem>
               ))}
-            </Highlights>
-          </TextColumn>
-        </Reveal>
-      </Grid>
+            </StatsGrid>
+          </div>
 
-      <StatsRow>
-        <StatsTitle>Em números</StatsTitle>
-        <StatsGrid>
-          {STATS.map(stat => (
-            <StatItem key={stat.label}>
-              <StatValue>{stat.value}</StatValue>
-              <StatLabel>{stat.label}</StatLabel>
-            </StatItem>
-          ))}
-        </StatsGrid>
-      </StatsRow>
-    </Container>
-  </Section>
-);
+          <BioColumn>
+            <p>
+              Com mais de 15 anos de atuação, a Dra. Solange construiu uma
+              trajetória marcada pela dedicação aos seus clientes e pela busca
+              por resultados justos, com ética, técnica e transparência.
+            </p>
+            <p>
+              Cada cliente recebe atendimento personalizado, com escuta ativa e
+              soluções jurídicas sob medida, unindo experiência sólida a um
+              acompanhamento ágil e acessível em todo o país.
+            </p>
+
+            <FeaturesBox>
+              <FeatureHeader
+                type="button"
+                aria-expanded={featuresOpen}
+                onClick={() => setFeaturesOpen(prev => !prev)}
+              >
+                <span>Estrutura do atendimento:</span>
+                <Icon
+                  icon={featuresOpen ? 'mdi:minus' : 'mdi:plus'}
+                  width={18}
+                  height={18}
+                  aria-hidden="true"
+                />
+              </FeatureHeader>
+
+              {featuresOpen && (
+                <FeatureList>
+                  {OFFICE_FEATURES.map(item => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </FeatureList>
+              )}
+            </FeaturesBox>
+          </BioColumn>
+        </OverviewGrid>
+
+        <ServiceShowcase />
+      </Container>
+    </Section>
+  );
+};
 
 export default About;

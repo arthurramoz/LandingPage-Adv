@@ -3,17 +3,36 @@
 import { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
 import { Container, Section } from '@/components/ui/Layout/styles';
-import SectionHeading from '@/components/ui/SectionHeading/SectionHeading';
 import { TESTIMONIALS } from '@/data/content';
 import {
-  Author,
-  Controls,
-  ControlButton,
+  AuthorMeta,
+  AvatarInitials,
+  Card,
+  CardFooter,
+  CardText,
+  ControlsBar,
   Counter,
-  Footer,
-  Quote,
-  Wrapper,
+  Grid,
+  HeaderRow,
+  NavButtons,
+  NextButton,
+  PrevButton,
+  RatingBadge,
+  RatingScore,
+  Stars,
+  Title,
 } from './styles';
+
+const STAR_KEYS = ['s1', 's2', 's3', 's4', 's5'];
+
+const getInitials = (name: string) =>
+  name
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(part => part[0])
+    .join('')
+    .toUpperCase();
 
 const Testimonials = () => {
   const [current, setCurrent] = useState(0);
@@ -34,8 +53,6 @@ const Testimonials = () => {
 
   if (total === 0) return null;
 
-  const testimonial = TESTIMONIALS[current];
-
   const go = (step: number) => {
     const next = (current + step + total) % total;
     setCurrent(next);
@@ -45,46 +62,93 @@ const Testimonials = () => {
     window.history.replaceState(null, '', url.toString());
   };
 
+  const ordered = TESTIMONIALS.map(
+    (_, offset) => TESTIMONIALS[(current + offset) % total],
+  );
+
   return (
-    <Section id="depoimentos">
+    <Section id="depoimentos" $tone="paper2" $gap="md">
       <Container>
-        <Wrapper>
-          <SectionHeading
-            eyebrow="Depoimentos"
-            title="A confiança dos clientes é o maior reconhecimento."
-          />
+        <HeaderRow>
+          <Title>A confiança de quem já foi atendido</Title>
 
-          <figure aria-live="polite" aria-atomic="true">
-            <Quote>{testimonial.text}</Quote>
-            <Author>
-              <strong>{testimonial.name}</strong>
-              <span>{testimonial.role}</span>
-            </Author>
-          </figure>
-        </Wrapper>
+          <RatingBadge>
+            <RatingScore>98%</RatingScore>
+            <div>
+              <Stars aria-label="Avaliação máxima de satisfação">
+                {STAR_KEYS.map(key => (
+                  <Icon
+                    key={key}
+                    icon="mdi:star"
+                    width={16}
+                    height={16}
+                    aria-hidden="true"
+                  />
+                ))}
+              </Stars>
+              <span>Clientes satisfeitos</span>
+            </div>
+          </RatingBadge>
+        </HeaderRow>
 
-        <Footer>
+        <Grid aria-live="polite" aria-atomic="true">
+          {ordered.map((item, idx) => (
+            <Card key={item.name} $featured={idx === 0}>
+              <div>
+                <Stars aria-hidden="true">
+                  {STAR_KEYS.map(key => (
+                    <Icon key={key} icon="mdi:star" width={16} height={16} />
+                  ))}
+                </Stars>
+                <CardText>{item.text}</CardText>
+              </div>
+
+              <CardFooter>
+                <AvatarInitials aria-hidden="true">
+                  {getInitials(item.name)}
+                </AvatarInitials>
+                <AuthorMeta>
+                  <strong>{item.name}</strong>
+                  <span>{item.role}</span>
+                </AuthorMeta>
+              </CardFooter>
+            </Card>
+          ))}
+        </Grid>
+
+        <ControlsBar>
           <Counter>
             {String(current + 1).padStart(2, '0')} /{' '}
             {String(total).padStart(2, '0')}
           </Counter>
-          <Controls>
-            <ControlButton
+
+          <NavButtons>
+            <PrevButton
               type="button"
               aria-label="Depoimento anterior"
               onClick={() => go(-1)}
             >
-              <Icon icon="mdi:arrow-left" aria-hidden="true" />
-            </ControlButton>
-            <ControlButton
+              <Icon
+                icon="mdi:arrow-left"
+                width={18}
+                height={18}
+                aria-hidden="true"
+              />
+            </PrevButton>
+            <NextButton
               type="button"
               aria-label="Próximo depoimento"
               onClick={() => go(1)}
             >
-              <Icon icon="mdi:arrow-right" aria-hidden="true" />
-            </ControlButton>
-          </Controls>
-        </Footer>
+              <Icon
+                icon="mdi:arrow-right"
+                width={18}
+                height={18}
+                aria-hidden="true"
+              />
+            </NextButton>
+          </NavButtons>
+        </ControlsBar>
       </Container>
     </Section>
   );

@@ -1,81 +1,113 @@
+'use client';
+
+import { useState } from 'react';
 import Image from 'next/image';
 import { Icon } from '@iconify/react';
 import Button from '@/components/ui/Button/Button';
 import { Container } from '@/components/ui/Layout/styles';
 import { PRACTICE_AREAS } from '@/data/practiceAreas';
 import {
-  Actions,
-  Content,
+  BackgroundLayer,
+  BottomGrid,
+  ContentStack,
   Description,
-  FooterBar,
-  FooterNote,
   HeroRoot,
-  Inner,
-  Media,
-  QuickLinks,
-  ScrollHint,
-  Tagline,
-  Text,
+  ScrimLayer,
   Title,
+  WidgetCard,
+  WidgetControls,
+  WidgetHeader,
+  WidgetLabel,
+  WidgetPill,
+  WidgetStepButton,
 } from './styles';
 
-const QUICK_LINKS = PRACTICE_AREAS.slice(0, 2);
+const Hero = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const currentArea = PRACTICE_AREAS[activeIndex];
 
-const Hero = () => (
-  <HeroRoot id="inicio">
-    <Container>
-      <Inner>
-        <Content>
-          <Text>
-            <Title>Defesa jurídica com ética, cuidado e precisão.</Title>
+  const stepArea = (delta: number) =>
+    setActiveIndex(
+      prev => (prev + delta + PRACTICE_AREAS.length) % PRACTICE_AREAS.length,
+    );
+
+  const handleOpenArea = (areaTitle: string) => {
+    window.dispatchEvent(
+      new CustomEvent('select-practice-area', { detail: areaTitle }),
+    );
+  };
+
+  return (
+    <HeroRoot id="inicio">
+      <BackgroundLayer aria-hidden="true">
+        <Image
+          src="/img/hero-advogada.jpg"
+          alt=""
+          fill
+          priority
+          fetchPriority="high"
+          sizes="100vw"
+        />
+        <ScrimLayer />
+      </BackgroundLayer>
+
+      <Container>
+        <BottomGrid>
+          <ContentStack>
+            <Title>Defesa jurídica com ética e precisão.</Title>
             <Description>
-              Assessoria jurídica personalizada, com atendimento humanizado.
-              Cada caso é conduzido com estratégia, clareza e total
-              transparência, do primeiro contato ao resultado.
+              Assessoria personalizada em São Paulo e atendimento online para
+              todo o Brasil, com estratégia clara e total transparência.
             </Description>
-            <Actions>
-              <Button href="#areas" variant="light">
-                Áreas de atuação
+            <div>
+              <Button href="#contato" variant="light" chevron>
+                Agendar consulta
               </Button>
-              <Button href="#sobre" variant="outlineLight" arrow={false}>
-                Conheça a Dra. Solange
-              </Button>
-            </Actions>
-          </Text>
+            </div>
+          </ContentStack>
 
-          <Tagline>Orientação séria para assuntos que importam.</Tagline>
-        </Content>
+          <WidgetCard aria-label="Atuação especializada">
+            <WidgetHeader>
+              <WidgetLabel>Atuação especializada em:</WidgetLabel>
+              <WidgetControls>
+                <WidgetStepButton
+                  type="button"
+                  aria-label="Especialidade anterior"
+                  onClick={() => stepArea(-1)}
+                >
+                  <Icon
+                    icon="mdi:chevron-left"
+                    width={18}
+                    height={18}
+                    aria-hidden="true"
+                  />
+                </WidgetStepButton>
+                <WidgetStepButton
+                  type="button"
+                  aria-label="Próxima especialidade"
+                  onClick={() => stepArea(1)}
+                >
+                  <Icon
+                    icon="mdi:chevron-right"
+                    width={18}
+                    height={18}
+                    aria-hidden="true"
+                  />
+                </WidgetStepButton>
+              </WidgetControls>
+            </WidgetHeader>
 
-        <Media>
-          <Image
-            src="/img/hero-advogada.jpg"
-            alt="Dra. Solange, advogada, em seu escritório"
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 45vw"
-          />
-        </Media>
-      </Inner>
-
-      <FooterBar>
-        <QuickLinks>
-          {QUICK_LINKS.map(area => (
-            <a key={area.slug} href={`#area-${area.slug}`}>
-              {area.title}
-              <Icon icon="mdi:arrow-right" aria-hidden="true" />
-            </a>
-          ))}
-        </QuickLinks>
-        <FooterNote>
-          Atendimento presencial em São Paulo e online em todo o Brasil.
-        </FooterNote>
-        <ScrollHint href="#sobre">
-          Role para baixo
-          <Icon icon="mdi:chevron-down" aria-hidden="true" />
-        </ScrollHint>
-      </FooterBar>
-    </Container>
-  </HeroRoot>
-);
+            <WidgetPill
+              href={`#area-${currentArea.slug}`}
+              onClick={() => handleOpenArea(currentArea.title)}
+            >
+              {currentArea.title}
+            </WidgetPill>
+          </WidgetCard>
+        </BottomGrid>
+      </Container>
+    </HeroRoot>
+  );
+};
 
 export default Hero;

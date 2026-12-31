@@ -1,17 +1,24 @@
 import { Icon } from '@iconify/react';
+import Button from '@/components/ui/Button/Button';
 import { Container } from '@/components/ui/Layout/styles';
-import { NAV_ITEMS, SITE, SOCIAL_LINKS, CONTACT_INFO } from '@/data/site';
+import { PRACTICE_AREAS } from '@/data/practiceAreas';
+import { NAV_ITEMS, SITE, SOCIAL_LINKS } from '@/data/site';
 import {
+  BackToTop,
   Bottom,
   BottomInner,
   Brand,
   Column,
-  ColumnTitle,
-  Description,
+  ColumnHeading,
+  ContactBox,
+  DirectoryGrid,
   FooterLink,
   FooterRoot,
-  Grid,
+  MetaNote,
   Socials,
+  Statement,
+  StatementBlock,
+  TopRow,
 } from './styles';
 
 interface FooterProps {
@@ -25,13 +32,55 @@ const ACTIVE_SOCIALS = SOCIAL_LINKS.filter(
 const Footer = ({ currentYear }: FooterProps) => (
   <FooterRoot>
     <Container>
-      <Grid>
-        <div>
-          <Brand translate="no">{SITE.name}</Brand>
-          <Description>
-            Advocacia comprometida com a justiça e com a defesa dos seus
-            direitos. Atendimento humanizado e soluções jurídicas eficientes.
-          </Description>
+      <TopRow>
+        <Brand>
+          <span translate="no">{SITE.name}</span> | {SITE.segment}
+        </Brand>
+        <BackToTop href="#inicio">
+          <span>Voltar ao topo</span>
+          <Icon icon="mdi:arrow-up" width={16} height={16} aria-hidden="true" />
+        </BackToTop>
+      </TopRow>
+
+      <StatementBlock>
+        <Statement>
+          Defesa jurídica dedicada para resultados estratégicos e seguros.
+        </Statement>
+        <Button href="#contato" variant="light" chevron>
+          Solicitar consulta
+        </Button>
+      </StatementBlock>
+
+      <DirectoryGrid>
+        <Column>
+          <ColumnHeading>Áreas de atuação</ColumnHeading>
+          {PRACTICE_AREAS.map(area => (
+            <FooterLink key={area.slug} href={`#area-${area.slug}`}>
+              {area.title}
+            </FooterLink>
+          ))}
+        </Column>
+
+        <Column as="nav" aria-label="Navegação do rodapé">
+          <ColumnHeading>Navegação</ColumnHeading>
+          {NAV_ITEMS.map(item => (
+            <FooterLink key={item.href} href={item.href}>
+              {item.label}
+            </FooterLink>
+          ))}
+        </Column>
+
+        <Column>
+          <ColumnHeading>Escritório</ColumnHeading>
+          <MetaNote>{SITE.address}</MetaNote>
+          <MetaNote>{SITE.hours}</MetaNote>
+          <MetaNote>{SITE.oab}</MetaNote>
+        </Column>
+
+        <Column>
+          <ColumnHeading>Contato</ColumnHeading>
+          <ContactBox href={`tel:+${SITE.phoneRaw}`}>{SITE.phone}</ContactBox>
+          <ContactBox href={`mailto:${SITE.email}`}>{SITE.email}</ContactBox>
           {ACTIVE_SOCIALS.length > 0 && (
             <Socials>
               {ACTIVE_SOCIALS.map(social => (
@@ -42,45 +91,30 @@ const Footer = ({ currentYear }: FooterProps) => (
                   rel="noopener noreferrer"
                   aria-label={social.label}
                 >
-                  <Icon icon={social.icon} aria-hidden="true" />
+                  <Icon
+                    icon={social.icon}
+                    width={18}
+                    height={18}
+                    aria-hidden="true"
+                  />
                 </a>
               ))}
             </Socials>
           )}
-        </div>
-
-        <Column as="nav" aria-label="Navegação do rodapé">
-          <ColumnTitle>Navegação</ColumnTitle>
-          {NAV_ITEMS.map(item => (
-            <FooterLink key={item.href} href={item.href}>
-              {item.label}
-            </FooterLink>
-          ))}
         </Column>
-
-        <Column>
-          <ColumnTitle>Contato</ColumnTitle>
-          {CONTACT_INFO.map(info =>
-            info.href ? (
-              <FooterLink key={info.label} href={info.href}>
-                {info.value}
-              </FooterLink>
-            ) : (
-              <span key={info.label}>{info.value}</span>
-            ),
-          )}
-        </Column>
-      </Grid>
+      </DirectoryGrid>
     </Container>
 
     <Bottom>
       <Container>
         <BottomInner>
           <span>
-            &copy; {currentYear} <span translate="no">{SITE.name}</span>. Todos
-            os direitos reservados.
+            &copy; {currentYear} <span translate="no">{SITE.name}</span>{' '}
+            Advocacia
           </span>
-          <span>{SITE.oab}</span>
+          <span className="num">
+            {SITE.oab} — Atendimento presencial em SP e online
+          </span>
         </BottomInner>
       </Container>
     </Bottom>

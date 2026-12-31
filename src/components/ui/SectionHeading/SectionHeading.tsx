@@ -1,23 +1,22 @@
 import { ReactNode } from 'react';
-import { Description, Eyebrow, Title, Wrapper } from './styles';
+import { Description, Title, Wrapper } from './styles';
 
 interface SectionHeadingProps {
-  eyebrow: string;
   title: ReactNode;
   description?: string;
   tone?: 'dark' | 'light';
+  layout?: 'stack' | 'split';
   as?: 'h1' | 'h2';
 }
 
 const SectionHeading = ({
-  eyebrow,
   title,
   description,
   tone = 'dark',
+  layout = 'stack',
   as = 'h2',
 }: SectionHeadingProps) => (
-  <Wrapper>
-    <Eyebrow $tone={tone}>{eyebrow}</Eyebrow>
+  <Wrapper $layout={layout}>
     <Title as={as} $tone={tone}>
       {title}
     </Title>

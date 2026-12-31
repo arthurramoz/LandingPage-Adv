@@ -1,6 +1,5 @@
 import { AnchorHTMLAttributes, ReactNode } from 'react';
-import { Icon } from '@iconify/react';
-import { StyledArrowLink } from './styles';
+import { StyledLink } from './styles';
 
 interface TextLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;
@@ -14,10 +13,9 @@ const TextLink = ({
   tone = 'dark',
   ...rest
 }: TextLinkProps) => (
-  <StyledArrowLink href={href} $tone={tone} {...rest}>
+  <StyledLink href={href} $tone={tone} {...rest}>
     {children}
-    <Icon icon="mdi:arrow-right" aria-hidden="true" />
-  </StyledArrowLink>
+  </StyledLink>
 );
 
 export default TextLink;

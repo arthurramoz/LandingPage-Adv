@@ -1,126 +1,107 @@
 import styled from 'styled-components';
 
-export const Grid = styled.div`
+export const OverviewGrid = styled.div`
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: ${({ theme }) => theme.spacing['3xl']};
-  align-items: center;
+  grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr);
+  gap: ${({ theme }) => theme.spacing['2xl']};
+  align-items: start;
 
-  @media (max-width: ${({ theme }) => theme.breakpoints.desktop}) {
-    grid-template-columns: 1fr;
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: ${({ theme }) => theme.spacing.xl};
   }
 `;
 
-export const ImageBlock = styled.div`
-  position: relative;
-  padding: 0 0 ${({ theme }) => theme.spacing.xl}
-    ${({ theme }) => theme.spacing.xl};
-
-  &::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 55%;
-    height: 55%;
-    background: ${({ theme }) => theme.colors.accentLighter};
-  }
-`;
-
-export const ImageFrame = styled.div`
-  position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-
-  img {
-    object-fit: cover;
-  }
-`;
-
-export const TextColumn = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${({ theme }) => theme.spacing.xl};
-`;
-
-export const Body = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${({ theme }) => theme.spacing.md};
-  max-width: 40rem;
-  font-size: ${({ theme }) => theme.fontSizes.base};
-  color: ${({ theme }) => theme.colors.textMuted};
-`;
-
-export const Highlights = styled.ul`
-  max-width: 40rem;
-  border-top: 1px solid ${({ theme }) => theme.colors.border};
-
-  li {
-    display: flex;
-    align-items: center;
-    gap: ${({ theme }) => theme.spacing.md};
-    padding: ${({ theme }) => theme.spacing.md} 0;
-    border-bottom: 1px solid ${({ theme }) => theme.colors.border};
-    font-size: ${({ theme }) => theme.fontSizes.base};
-    font-weight: ${({ theme }) => theme.fontWeights.medium};
-    color: ${({ theme }) => theme.colors.text};
-  }
-
-  svg {
-    flex-shrink: 0;
-    font-size: 1.25rem;
-    color: ${({ theme }) => theme.colors.accentDark};
-  }
-`;
-
-export const StatsRow = styled.div`
-  margin-top: ${({ theme }) => theme.spacing['4xl']};
-`;
-
-export const StatsTitle = styled.h3`
-  padding-bottom: ${({ theme }) => theme.spacing.md};
-  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
-  font-size: ${({ theme }) => theme.fontSizes.lg};
+export const Title = styled.h2`
+  max-width: 16ch;
+  font-family: ${({ theme }) => theme.fonts.display};
+  font-size: ${({ theme }) => theme.fontSizes.section};
+  font-weight: ${({ theme }) => theme.fontWeights.medium};
+  line-height: 1.08;
+  color: ${({ theme }) => theme.colors.primary};
 `;
 
 export const StatsGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: ${({ theme }) => theme.spacing.lg};
+  margin-top: ${({ theme }) => theme.spacing.xl};
+  padding-top: ${({ theme }) => theme.spacing.lg};
+  border-top: ${({ theme }) => theme.rules.hair} solid
+    ${({ theme }) => theme.colors.rule};
 `;
 
 export const StatItem = styled.div`
-  padding: ${({ theme }) => theme.spacing.xl} ${({ theme }) => theme.spacing.lg};
-  border-left: 1px solid ${({ theme }) => theme.colors.border};
-
-  &:first-child {
-    padding-left: 0;
-    border-left: none;
-  }
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    &:nth-child(odd) {
-      padding-left: 0;
-      border-left: none;
-    }
-  }
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing['2xs']};
 `;
 
 export const StatValue = styled.p`
-  font-family: ${({ theme }) => theme.fonts.heading};
-  font-size: ${({ theme }) => theme.fontSizes['4xl']};
-  font-weight: ${({ theme }) => theme.fontWeights.light};
+  font-family: ${({ theme }) => theme.fonts.display};
+  font-size: ${({ theme }) => theme.fontSizes['2xl']};
+  font-weight: ${({ theme }) => theme.fontWeights.medium};
   font-variant-numeric: tabular-nums;
   line-height: 1;
   color: ${({ theme }) => theme.colors.primary};
 `;
 
 export const StatLabel = styled.p`
-  margin-top: ${({ theme }) => theme.spacing.sm};
   font-size: ${({ theme }) => theme.fontSizes.sm};
   color: ${({ theme }) => theme.colors.textMuted};
+`;
+
+export const BioColumn = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing.md};
+  min-width: 0;
+
+  > p {
+    max-width: 60ch;
+    font-size: ${({ theme }) => theme.fontSizes.md};
+    line-height: 1.65;
+    color: ${({ theme }) => theme.colors.textMuted};
+  }
+`;
+
+export const FeaturesBox = styled.div`
+  margin-top: ${({ theme }) => theme.spacing.lg};
+  border-top: ${({ theme }) => theme.rules.hair} solid
+    ${({ theme }) => theme.colors.rule};
+  border-bottom: ${({ theme }) => theme.rules.hair} solid
+    ${({ theme }) => theme.colors.rule};
+`;
+
+export const FeatureHeader = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 54px;
+  font-size: ${({ theme }) => theme.fontSizes.md};
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
+  color: ${({ theme }) => theme.colors.primary};
+  text-align: left;
+  border-radius: ${({ theme }) => theme.radius.input};
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: ${({ theme }) => theme.shadows.focusInset};
+  }
+`;
+
+export const FeatureList = styled.ul`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing.xs};
+  padding-bottom: ${({ theme }) => theme.spacing.lg};
+  padding-left: ${({ theme }) => theme.spacing.md};
+  list-style: disc;
+
+  li {
+    font-size: ${({ theme }) => theme.fontSizes.sm};
+    line-height: 1.55;
+    color: ${({ theme }) => theme.colors.textMuted};
+  }
 `;

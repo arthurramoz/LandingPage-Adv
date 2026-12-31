@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
+import './globals.css';
 import Providers from '@/components/Providers/Providers';
 import { SITE } from '@/data/site';
 
 const dmSans = localFont({
   src: './fonts/dm-sans-latin.woff2',
   variable: '--font-dm-sans',
-  weight: '400 600',
+  weight: '400 700',
   style: 'normal',
   display: 'swap',
 });
@@ -15,12 +16,12 @@ const lora = localFont({
   src: [
     {
       path: './fonts/lora-latin.woff2',
-      weight: '400 600',
+      weight: '400 700',
       style: 'normal',
     },
     {
       path: './fonts/lora-italic-latin.woff2',
-      weight: '400 600',
+      weight: '400 700',
       style: 'italic',
     },
   ],
@@ -87,7 +88,7 @@ const RootLayout = ({
 }: Readonly<{
   children: React.ReactNode;
 }>) => (
-  <html lang="pt-BR">
+  <html lang="pt-BR" className={`${dmSans.variable} ${lora.variable}`}>
     <head>
       <link
         rel="preconnect"
@@ -95,7 +96,7 @@ const RootLayout = ({
         crossOrigin="anonymous"
       />
     </head>
-    <body className={`${dmSans.variable} ${lora.variable}`}>
+    <body>
       <Providers>
         <a href="#conteudo-principal" className="sr-skip-link">
           Pular para o conteúdo principal

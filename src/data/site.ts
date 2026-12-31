@@ -15,9 +15,9 @@ export const SITE = {
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Início', href: '#inicio' },
-  { label: 'Sobre', href: '#sobre' },
   { label: 'Áreas de atuação', href: '#areas' },
   { label: 'Diferenciais', href: '#diferenciais' },
+  { label: 'Sobre', href: '#sobre' },
   { label: 'Depoimentos', href: '#depoimentos' },
   { label: 'Dúvidas', href: '#duvidas' },
 ];

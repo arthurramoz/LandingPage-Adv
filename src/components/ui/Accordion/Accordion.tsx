@@ -3,7 +3,17 @@
 import { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
 import { FaqItem } from '@/types/content';
-import { Answer, Item, List, Question, QuestionHeading } from './styles';
+import {
+  Answer,
+  AnswerBody,
+  IconMark,
+  Item,
+  List,
+  Question,
+  QuestionHeading,
+  QuestionIndex,
+  QuestionText,
+} from './styles';
 
 interface AccordionProps {
   items: FaqItem[];
@@ -46,7 +56,7 @@ const Accordion = ({ items }: AccordionProps) => {
         const buttonId = `faq-button-${index}`;
 
         return (
-          <Item key={item.question}>
+          <Item key={item.question} $open={open}>
             <QuestionHeading>
               <Question
                 id={buttonId}
@@ -55,11 +65,18 @@ const Accordion = ({ items }: AccordionProps) => {
                 aria-controls={panelId}
                 onClick={() => toggleItem(index)}
               >
-                {item.question}
-                <Icon
-                  icon={open ? 'mdi:minus' : 'mdi:plus'}
-                  aria-hidden="true"
-                />
+                <QuestionIndex aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </QuestionIndex>
+                <QuestionText>{item.question}</QuestionText>
+                <IconMark $open={open} aria-hidden="true">
+                  <Icon
+                    icon={open ? 'mdi:minus' : 'mdi:plus'}
+                    width={18}
+                    height={18}
+                    aria-hidden="true"
+                  />
+                </IconMark>
               </Question>
             </QuestionHeading>
             <Answer
@@ -68,7 +85,7 @@ const Accordion = ({ items }: AccordionProps) => {
               aria-labelledby={buttonId}
               hidden={!open}
             >
-              <p>{item.answer}</p>
+              <AnswerBody>{item.answer}</AnswerBody>
             </Answer>
           </Item>
         );

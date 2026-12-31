@@ -16,7 +16,12 @@ const Field = ({ id, label, error, children }: FieldProps) => (
     <ErrorMessage id={`${id}-error`} aria-live="polite">
       {error && (
         <>
-          <Icon icon="mdi:alert-circle-outline" aria-hidden="true" />
+          <Icon
+            icon="mdi:alert-circle-outline"
+            width={16}
+            height={16}
+            aria-hidden="true"
+          />
           {error}
         </>
       )}

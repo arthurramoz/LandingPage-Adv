@@ -17,17 +17,18 @@ import {
 import {
   FallbackLink,
   Form,
+  FormHeader,
   FormNote,
   FormRow,
   PopupNotice,
-  Success,
+  StatusMessage,
 } from './styles';
 
 const AREA_OPTIONS = [...PRACTICE_AREAS.map(area => area.title), OTHER_AREA];
 
 type SubmitFeedback =
   | { status: 'idle' }
-  | { status: 'success' }
+  | { status: 'opened' }
   | { status: 'popup-blocked'; whatsappUrl: string };
 
 const ContactForm = () => {
@@ -52,8 +53,12 @@ const ContactForm = () => {
     applyAreaFromParam(params.get('area'));
 
     const handleAreaSelect = (e: Event) => {
-      const customEvent = e as CustomEvent<string>;
-      applyAreaFromParam(customEvent.detail);
+      const payload = (
+        e as CustomEvent<string | { title: string; slug?: string }>
+      ).detail;
+      const areaTitle =
+        typeof payload === 'string' ? payload : (payload?.title ?? null);
+      applyAreaFromParam(areaTitle);
     };
 
     window.addEventListener('select-practice-area', handleAreaSelect);
@@ -82,13 +87,16 @@ const ContactForm = () => {
       return;
     }
 
-    setFeedback({ status: 'success' });
+    setFeedback({ status: 'opened' });
     reset();
   };
 
   return (
     <Form onSubmit={handleSubmit(onSubmit)} noValidate>
-      <h3>Solicitar consulta</h3>
+      <FormHeader>
+        <h3>Solicitar consulta</h3>
+        <p>Preencha os dados abaixo para abrir a triagem no WhatsApp.</p>
+      </FormHeader>
 
       <FormRow>
         <Field
@@ -100,6 +108,7 @@ const ContactForm = () => {
             id="contact-name"
             autoComplete="name"
             placeholder="Maria Silva…"
+            aria-required="true"
             aria-invalid={!!errors.name}
             aria-describedby={errors.name ? 'contact-name-error' : undefined}
             {...register('name')}
@@ -107,7 +116,7 @@ const ContactForm = () => {
         </Field>
         <Field
           id="contact-phone"
-          label="Telefone / WhatsApp"
+          label="Telefone ou WhatsApp"
           error={errors.phone?.message}
         >
           <Input
@@ -116,6 +125,7 @@ const ContactForm = () => {
             inputMode="tel"
             autoComplete="tel"
             placeholder="(11) 99999-9999…"
+            aria-required="true"
             aria-invalid={!!errors.phone}
             aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
             {...register('phone')}
@@ -132,6 +142,7 @@ const ContactForm = () => {
             autoComplete="email"
             spellCheck={false}
             placeholder="nome@exemplo.com…"
+            aria-required="true"
             aria-invalid={!!errors.email}
             aria-describedby={errors.email ? 'contact-email-error' : undefined}
             {...register('email')}
@@ -145,6 +156,7 @@ const ContactForm = () => {
           <Select
             id="contact-area"
             autoComplete="off"
+            aria-required="true"
             aria-invalid={!!errors.area}
             aria-describedby={errors.area ? 'contact-area-error' : undefined}
             {...register('area')}
@@ -169,6 +181,7 @@ const ContactForm = () => {
           rows={3}
           autoComplete="off"
           placeholder="Descreva brevemente a situação…"
+          aria-required="true"
           aria-invalid={!!errors.message}
           aria-describedby={
             errors.message ? 'contact-message-error' : undefined
@@ -177,14 +190,14 @@ const ContactForm = () => {
         />
       </Field>
 
-      <Button type="submit" fullWidth>
+      <Button type="submit" variant="solid" chevron fullWidth>
         Enviar pelo WhatsApp
       </Button>
 
-      {feedback.status === 'success' && (
-        <Success role="status" aria-live="polite">
-          Solicitação preparada! Finalize o envio na janela do WhatsApp.
-        </Success>
+      {feedback.status === 'opened' && (
+        <StatusMessage role="status" aria-live="polite">
+          Mensagem montada no WhatsApp. Conclua o envio na aba aberta.
+        </StatusMessage>
       )}
 
       {feedback.status === 'popup-blocked' && (

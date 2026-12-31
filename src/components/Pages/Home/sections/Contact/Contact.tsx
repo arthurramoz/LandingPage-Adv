@@ -1,5 +1,4 @@
 import { Container, Section } from '@/components/ui/Layout/styles';
-import SectionHeading from '@/components/ui/SectionHeading/SectionHeading';
 import { CONTACT_INFO } from '@/data/site';
 import ContactForm from './ContactForm/ContactForm';
 import {
@@ -8,19 +7,23 @@ import {
   InfoList,
   InfoValue,
   Intro,
+  Lead,
+  Title,
   Wrapper,
 } from './styles';
 
 const Contact = () => (
-  <Section id="contato">
+  <Section id="contato" $tone="paper2" $gap="md">
     <Container>
       <Wrapper>
         <Intro>
-          <SectionHeading
-            eyebrow="Contato"
-            title="Agende sua consulta e conte a sua história."
-            description="Seu caso é ouvido com a dedicação e o sigilo que você merece. Atendimento presencial em São Paulo ou 100% online."
-          />
+          <div>
+            <Title>Agende em São Paulo ou online</Title>
+            <Lead>
+              Seu caso é ouvido com a dedicação e o sigilo que você merece.
+              Atendimento presencial em São Paulo ou 100% online.
+            </Lead>
+          </div>
 
           <InfoList>
             {CONTACT_INFO.map(info => (
