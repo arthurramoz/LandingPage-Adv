@@ -1,18 +1,26 @@
-import { Icon } from '@iconify/react';
+'use client';
+
+import Icon from '@/components/ui/Icon/Icon';
+import { useHeaderTone } from '@/hooks/useHeaderTone';
 import { buildWhatsAppLink } from '@/utils/whatsapp';
 import { FloatingButton } from './styles';
 
-const MESSAGE = 'Olá Dra. Solange! Gostaria de tirar uma dúvida jurídica.';
+const MESSAGE = 'Olá, Dra. Celina. Gostaria de tirar uma dúvida.';
 
-const FloatingWhatsApp = () => (
-  <FloatingButton
-    href={buildWhatsAppLink(MESSAGE)}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Falar com a Dra. Solange pelo WhatsApp"
-  >
-    <Icon icon="mdi:whatsapp" width={24} height={24} aria-hidden="true" />
-  </FloatingButton>
-);
+const FloatingWhatsApp = () => {
+  const { atTop } = useHeaderTone();
+
+  return (
+    <FloatingButton
+      href={buildWhatsAppLink(MESSAGE)}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Falar pelo WhatsApp"
+      hidden={atTop}
+    >
+      <Icon name="whatsapp" size={28} />
+    </FloatingButton>
+  );
+};
 
 export default FloatingWhatsApp;

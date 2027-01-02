@@ -1,51 +1,43 @@
 import type { Metadata, Viewport } from 'next';
-import localFont from 'next/font/local';
+import { Frank_Ruhl_Libre, Hanken_Grotesk } from 'next/font/google';
 import './globals.css';
 import Providers from '@/components/Providers/Providers';
-import { SITE } from '@/data/site';
+import { getSite } from '@/services/content.service';
 
-const dmSans = localFont({
-  src: './fonts/dm-sans-latin.woff2',
-  variable: '--font-dm-sans',
-  weight: '400 700',
-  style: 'normal',
+const frank = Frank_Ruhl_Libre({
+  subsets: ['latin'],
+  variable: '--font-frank',
   display: 'swap',
 });
 
-const lora = localFont({
-  src: [
-    {
-      path: './fonts/lora-latin.woff2',
-      weight: '400 700',
-      style: 'normal',
-    },
-    {
-      path: './fonts/lora-italic-latin.woff2',
-      weight: '400 700',
-      style: 'italic',
-    },
-  ],
-  variable: '--font-lora',
+const hanken = Hanken_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-hanken',
   display: 'swap',
 });
 
-const TITLE = `${SITE.name} | Advocacia e Assessoria Jurídica`;
+const site = getSite();
+const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : 'http://localhost:3000';
+const TITLE = `${site.name} | ${site.lawyer}, ${site.oab}`;
+const DESCRIPTION =
+  'Advocacia para pessoas e famílias em São Paulo e online. Direito de família, do trabalho, do consumidor, cível, imobiliário e previdenciário.';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: TITLE,
-  description:
-    'Advocacia especializada com atendimento humanizado. Assessoria jurídica em Direito de Família, Trabalhista, Cível, Consumidor, Imobiliário e Previdenciário.',
+  description: DESCRIPTION,
   keywords: [
     'advogada',
-    'advocacia',
-    'assessoria jurídica',
+    'advocacia em São Paulo',
     'direito de família',
     'direito trabalhista',
     'direito cível',
     'direito previdenciário',
-    SITE.name,
+    site.name,
   ],
-  authors: [{ name: SITE.name }],
+  authors: [{ name: site.name }],
   icons: {
     icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
     shortcut: '/favicon.svg',
@@ -53,16 +45,15 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: TITLE,
-    description:
-      'Advocacia especializada com atendimento humanizado e excelência jurídica.',
+    description: DESCRIPTION,
     type: 'website',
     locale: 'pt_BR',
-    siteName: `${SITE.name} Advocacia`,
+    siteName: site.name,
     images: [
       {
-        url: '/img/og-image.png',
-        width: 2048,
-        height: 1536,
+        url: '/img/og-image.jpg',
+        width: 1200,
+        height: 630,
         alt: TITLE,
       },
     ],
@@ -70,14 +61,13 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: TITLE,
-    description:
-      'Advocacia especializada com atendimento humanizado e excelência jurídica.',
-    images: ['/img/og-image.png'],
+    description: DESCRIPTION,
+    images: ['/img/og-image.jpg'],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#1B2A4A',
+  themeColor: '#12271f',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -88,14 +78,7 @@ const RootLayout = ({
 }: Readonly<{
   children: React.ReactNode;
 }>) => (
-  <html lang="pt-BR" className={`${dmSans.variable} ${lora.variable}`}>
-    <head>
-      <link
-        rel="preconnect"
-        href="https://api.iconify.design"
-        crossOrigin="anonymous"
-      />
-    </head>
+  <html lang="pt-BR" className={`${frank.variable} ${hanken.variable}`}>
     <body>
       <Providers>
         <a href="#conteudo-principal" className="sr-skip-link">

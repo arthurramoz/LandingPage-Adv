@@ -14,34 +14,33 @@ export const Container = styled.div`
   );
 `;
 
-interface SectionProps {
-  $tone?: 'paper' | 'paper2' | 'ink';
-  $gap?: 'sm' | 'md' | 'lg';
-  $ruled?: boolean;
-}
+export const Section = styled.section<{ $tone?: 'paper' | 'paper2' }>`
+  padding-block: ${({ theme }) => theme.layout.sectionGap};
+  background: ${({ theme, $tone = 'paper' }) => theme.colors[$tone]};
+`;
 
-export const Section = styled.section<SectionProps>`
-  position: relative;
-  padding-block: ${({ theme, $gap = 'md' }) =>
-    ({
-      sm: theme.layout.sectionGapS,
-      md: theme.layout.sectionGap,
-      lg: theme.layout.sectionGapL,
-    })[$gap]};
-  background: ${({ theme, $tone = 'paper' }) =>
-    ({
-      paper: theme.colors.paper,
-      paper2: theme.colors.paper2,
-      ink: theme.colors.primary,
-    })[$tone]};
-  color: ${({ theme, $tone }) =>
-    $tone === 'ink' ? theme.colors.onInk : theme.colors.text};
-  border-top: ${({ theme, $ruled }) =>
-    $ruled ? `${theme.rules.hair} solid ${theme.colors.rule}` : 'none'};
+export const Split = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: ${({ theme }) => theme.spacing['2xl']};
+  align-items: start;
 
-  h2,
-  h3 {
-    color: ${({ theme, $tone }) =>
-      $tone === 'ink' ? theme.colors.plate : theme.colors.primary};
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: ${({ theme }) => theme.spacing.xl};
   }
+`;
+
+export const Intro = styled.div`
+  display: grid;
+  justify-items: start;
+  gap: ${({ theme }) => theme.spacing.lg};
+  min-width: 0;
+`;
+
+export const Lead = styled.p`
+  max-width: 36ch;
+  font-size: ${({ theme }) => theme.fontSizes.lead};
+  line-height: 1.45;
+  color: ${({ theme }) => theme.colors.textMuted};
 `;

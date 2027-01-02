@@ -3,42 +3,35 @@ export interface NavItem {
   href: string;
 }
 
-export interface SocialLink {
-  label: string;
-  icon: string;
-  href: string;
+export interface Site {
+  name: string;
+  brand: string;
+  lawyer: string;
+  oab: string;
+  city: string;
+  phone: string;
+  phoneRaw: string;
+  email: string;
+  address: string;
+  hours: string;
+  navigation: NavItem[];
+}
+
+export interface Step {
+  title: string;
+  description: string;
 }
 
 export interface PracticeArea {
   slug: string;
   title: string;
-  shortTitle: string;
+  fullTitle: string;
   description: string;
-}
-
-export interface Differential {
-  title: string;
-  description: string;
-}
-
-export interface Testimonial {
-  text: string;
-  name: string;
-  role: string;
-}
-
-export interface Stat {
-  value: string;
-  label: string;
+  situations: string[];
+  documents: string[];
 }
 
 export interface FaqItem {
   question: string;
   answer: string;
-}
-
-export interface ContactInfo {
-  label: string;
-  value: string;
-  href?: string;
 }

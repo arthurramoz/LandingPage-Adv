@@ -1,110 +1,36 @@
-import styled, { css, DefaultTheme } from 'styled-components';
+import styled, { css } from 'styled-components';
 
-export type ButtonVariant =
-  | 'solid'
-  | 'outline'
-  | 'light'
-  | 'soft'
-  | 'glass'
-  | 'outlineLight';
+export type ButtonTone = 'dark' | 'light';
 
-interface StyleProps {
-  $variant: ButtonVariant;
-  $fullWidth: boolean;
-  $hasChevron: boolean;
-}
-
-const variants = (theme: DefaultTheme) => ({
-  solid: css`
-    background: ${theme.colors.primary};
-    color: ${theme.colors.plate};
-    border-color: ${theme.colors.primary};
-  `,
-  outline: css`
-    background: ${theme.colors.plate};
-    color: ${theme.colors.primary};
-    border-color: ${theme.colors.ruleStrong};
-  `,
-  light: css`
-    background: ${theme.colors.plate};
-    color: ${theme.colors.primary};
-    border-color: ${theme.colors.plate};
-  `,
-  soft: css`
-    background: ${theme.colors.accentSoft};
-    color: ${theme.colors.primary};
-    border-color: ${theme.colors.accentSoft};
-  `,
-  glass: css`
-    background: ${theme.colors.glass};
-    color: ${theme.colors.plate};
-    border-color: ${theme.colors.glassBorder};
-    backdrop-filter: blur(12px);
-  `,
-  outlineLight: css`
-    background: transparent;
-    color: ${theme.colors.plate};
-    border-color: ${theme.colors.ruleOnInk};
-  `,
-});
-
-const base = css<StyleProps>`
+const base = css<{ $tone: ButtonTone }>`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: ${({ theme }) => theme.spacing.md};
-  width: ${({ $fullWidth }) => ($fullWidth ? '100%' : 'auto')};
-  min-height: 54px;
-  padding: 0
-    ${({ theme, $hasChevron }) =>
-      $hasChevron ? theme.spacing.xs : theme.spacing.lg}
-    0 ${({ theme }) => theme.spacing.lg};
-  border: ${({ theme }) => theme.rules.hair} solid transparent;
+  min-height: 56px;
+  padding: 0 1.75rem;
   border-radius: ${({ theme }) => theme.radius.pill};
-  font-family: ${({ theme }) => theme.fonts.body};
+  background: ${({ theme, $tone }) =>
+    $tone === 'dark' ? theme.colors.ink : theme.colors.onInk};
+  color: ${({ theme, $tone }) =>
+    $tone === 'dark' ? theme.colors.onInk : theme.colors.ink};
   font-size: ${({ theme }) => theme.fontSizes.sm};
-  font-weight: ${({ theme }) => theme.fontWeights.medium};
+  font-weight: ${({ theme }) => theme.fontWeights.semibold};
   line-height: 1;
   white-space: nowrap;
-  text-align: center;
-  transition: transform ${({ theme }) => theme.transitions.micro};
+  transition:
+    transform ${({ theme }) => theme.transitions.micro},
+    background-color ${({ theme }) => theme.transitions.short},
+    color ${({ theme }) => theme.transitions.short};
 
   &:focus-visible {
-    outline: none;
     box-shadow: ${({ theme }) => theme.shadows.focus};
   }
-
-  &:active:not(:disabled) {
-    transform: translateY(1px);
-  }
-
-  &:disabled,
-  &[aria-disabled='true'] {
-    opacity: 0.55;
-    cursor: not-allowed;
-    transform: none;
-  }
-
-  ${({ theme, $variant }) => variants(theme)[$variant]}
 `;
 
-export const StyledAnchor = styled.a<StyleProps>`
+export const StyledAnchor = styled.a<{ $tone: ButtonTone }>`
   ${base}
 `;
 
-export const StyledButton = styled.button<StyleProps>`
+export const StyledButton = styled.button<{ $tone: ButtonTone }>`
   ${base}
-`;
-
-export const ChevronBadge = styled.span<{ $variant: ButtonVariant }>`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: ${({ theme }) => theme.radius.pill};
-  background: ${({ theme, $variant }) =>
-    $variant === 'solid' ? theme.colors.plate : theme.colors.primary};
-  color: ${({ theme, $variant }) =>
-    $variant === 'solid' ? theme.colors.primary : theme.colors.plate};
 `;

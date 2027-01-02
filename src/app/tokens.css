@@ -17,18 +17,15 @@
   --text-xl: 1.75rem;
   --text-2xl: 2.25rem;
   --text-3xl: 2.875rem;
-  --text-display-s: clamp(2.25rem, 3.2vw + 0.6rem, 3.375rem);
-  --text-display: clamp(3rem, 5vw + 0.85rem, 5.125rem);
-  --text-section: clamp(2.25rem, 2.8vw + 0.85rem, 3.5rem);
-  --text-title: clamp(1.4375rem, 0.9vw + 0.95rem, 1.875rem);
-  --text-lead: clamp(1.25rem, 0.45vw + 1.05rem, 1.5rem);
+  --text-display: clamp(3.25rem, 7.4vw + 0.25rem, 7.75rem);
+  --text-section: clamp(2.5rem, 4vw + 0.5rem, 4.5rem);
+  --text-title: clamp(1.75rem, 2.1vw + 0.75rem, 2.75rem);
+  --text-lead: clamp(1.25rem, 0.5vw + 1.05rem, 1.5rem);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 120ms;
   --dur-short: 220ms;
-  --dur-long: 420ms;
 
   --container: 1420px;
   --gutter: 56px;
@@ -38,71 +35,43 @@
   --section-gap-l: 144px;
   --header-height: 84px;
 
-  --z-base: 1;
   --z-raised: 10;
-  --z-dropdown: 100;
   --z-sticky: 200;
   --z-sticky-nav: 300;
-  --z-modal: 400;
   --z-toast: 500;
-  --z-tooltip: 600;
 
-  /* Kept Brand Palette (Navy #1B2A4A + Gold #C5A55A/#7D6423 + Warm Paper #FAFAF8/#F2F0EB) */
-  --color-paper: oklch(98.8% 0.003 92);
-  --color-paper-2: oklch(95.4% 0.006 86);
-  --color-paper-3: oklch(92% 0.009 86);
-  --color-plate: oklch(99.8% 0.001 90);
-  --color-header-bg: oklch(21.5% 0.062 258 / 0.94);
+  --color-paper: #e6ece7;
+  --color-paper-2: #dae3dc;
+  --color-plate: #f5f8f5;
+  --color-ink: #12271f;
+  --color-ink-dark: #0b1b15;
+  --color-text: #13261e;
+  --color-muted: #435850;
+  --color-on-ink: #e6ede7;
+  --color-on-ink-muted: #aec2b7;
+  --color-thread: #2c6b50;
+  --color-thread-on-ink: #7fb297;
+  --color-rule: #bccac1;
+  --color-rule-strong: #7d9287;
+  --color-rule-on-ink: #33493f;
+  --color-focus: #1f7a55;
+  --color-error: #a3282b;
+  --color-success: #1f6b47;
 
-  --color-ink: oklch(24.5% 0.066 258);
-  --color-ink-dark: oklch(18.5% 0.052 258);
-  --color-ink-2: oklch(31.5% 0.07 257);
-  --color-ink-deep: oklch(20.5% 0.024 256);
-  --color-muted: oklch(45.5% 0.024 258);
-  --color-rule: oklch(88% 0.008 86);
-  --color-rule-strong: oklch(74% 0.015 256);
-  --color-rule-on-ink: oklch(98.4% 0.004 92 / 0.2);
-
-  --color-accent: oklch(51.5% 0.105 84);
-  --color-accent-on-ink: oklch(78.5% 0.108 85);
-  --color-accent-soft: oklch(90.5% 0.044 86);
-  --color-accent-ink: oklch(99.7% 0.002 90);
-  --color-focus: oklch(55% 0.14 82);
-
-  --color-glass: oklch(99% 0.004 90 / 0.16);
-  --color-glass-dark: oklch(18% 0.052 258 / 0.9);
-  --color-glass-border: oklch(99% 0.004 90 / 0.26);
-
-  --color-error: oklch(49% 0.185 26);
-  --color-success: oklch(48% 0.135 148);
-  --color-whatsapp: oklch(52% 0.145 152);
-  --color-on-ink: oklch(95% 0.006 90);
-  --color-on-ink-muted: oklch(80% 0.016 256);
-  --color-scrim-end: oklch(16% 0.055 258 / 0.88);
-  --color-scrim-mid: oklch(16% 0.055 258 / 0.48);
-  --color-scrim-light: oklch(16% 0.055 258 / 0.16);
-  --color-frame-outline: oklch(24.5% 0.066 258 / 0.09);
-
-  --font-display: var(--font-lora), Georgia, serif;
-  --font-body: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-outlier: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-frank), Georgia, serif;
+  --font-body: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
 
   --display-weight: 500;
-  --tracking-display: -0.025em;
+  --tracking-display: -0.03em;
 
-  --radius-card: 14px;
-  --radius-panel: 10px;
+  --radius-panel: 12px;
   --radius-input: 8px;
   --radius-pill: 999px;
   --rule-hair: 1px;
-  --rule-bar: 2px;
 
-  --shadow-card:
-    0 1px 2px oklch(24.5% 0.05 258 / 0.05),
-    0 14px 36px -14px oklch(24.5% 0.06 258 / 0.12);
-  --shadow-dropdown: 0 24px 48px -12px oklch(15% 0.05 258 / 0.45);
-  --shadow-floating: 0 10px 26px -6px oklch(24.5% 0.06 258 / 0.32);
-  --shadow-focus: 0 0 0 2px var(--color-paper), 0 0 0 4px var(--color-focus);
+  --shadow-panel: 0 24px 48px -16px rgb(11 27 21 / 0.4);
+  --shadow-floating: 0 10px 24px -8px rgb(11 27 21 / 0.45);
+  --shadow-focus: 0 0 0 2px var(--color-paper), 0 0 0 5px var(--color-focus);
   --shadow-focus-inset: inset 0 0 0 2px var(--color-focus);
   --shadow-focus-error: inset 0 0 0 2px var(--color-error);
 }
