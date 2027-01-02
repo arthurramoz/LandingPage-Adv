@@ -6,7 +6,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import Button from '@/components/ui/Button/Button';
 import Field from '@/components/ui/Field/Field';
 import { Input, Select, Textarea } from '@/components/ui/Field/styles';
-import { PRACTICE_AREAS } from '@/data/practiceAreas';
+import { getPracticeAreas } from '@/services/content.service';
 import { buildWhatsAppLink } from '@/utils/whatsapp';
 import {
   buildContactMessage,
@@ -17,21 +17,27 @@ import {
 import {
   FallbackLink,
   Form,
-  FormHeader,
   FormNote,
   FormRow,
   PopupNotice,
   StatusMessage,
 } from './styles';
 
-const AREA_OPTIONS = [...PRACTICE_AREAS.map(area => area.title), OTHER_AREA];
+const AREA_OPTIONS = [
+  ...getPracticeAreas().map(area => area.fullTitle),
+  OTHER_AREA,
+];
+
+interface ContactFormProps {
+  chosenArea: string;
+}
 
 type SubmitFeedback =
   | { status: 'idle' }
   | { status: 'opened' }
   | { status: 'popup-blocked'; whatsappUrl: string };
 
-const ContactForm = () => {
+const ContactForm = ({ chosenArea }: ContactFormProps) => {
   const [feedback, setFeedback] = useState<SubmitFeedback>({ status: 'idle' });
 
   const {
@@ -43,28 +49,8 @@ const ContactForm = () => {
   } = useForm<ContactFormData>({ resolver: yupResolver(contactSchema) });
 
   useEffect(() => {
-    const applyAreaFromParam = (areaValue: string | null) => {
-      if (areaValue && AREA_OPTIONS.includes(areaValue)) {
-        setValue('area', areaValue, { shouldValidate: false });
-      }
-    };
-
-    const params = new URLSearchParams(window.location.search);
-    applyAreaFromParam(params.get('area'));
-
-    const handleAreaSelect = (e: Event) => {
-      const payload = (
-        e as CustomEvent<string | { title: string; slug?: string }>
-      ).detail;
-      const areaTitle =
-        typeof payload === 'string' ? payload : (payload?.title ?? null);
-      applyAreaFromParam(areaTitle);
-    };
-
-    window.addEventListener('select-practice-area', handleAreaSelect);
-    return () =>
-      window.removeEventListener('select-practice-area', handleAreaSelect);
-  }, [setValue]);
+    if (chosenArea) setValue('area', chosenArea);
+  }, [chosenArea, setValue]);
 
   useEffect(() => {
     if (!isDirty) return undefined;
@@ -80,24 +66,20 @@ const ContactForm = () => {
 
   const onSubmit = (data: ContactFormData) => {
     const whatsappUrl = buildWhatsAppLink(buildContactMessage(data));
-    const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    const opened = window.open(whatsappUrl, '_blank');
 
     if (!opened) {
       setFeedback({ status: 'popup-blocked', whatsappUrl });
       return;
     }
 
+    opened.opener = null;
     setFeedback({ status: 'opened' });
     reset();
   };
 
   return (
     <Form onSubmit={handleSubmit(onSubmit)} noValidate>
-      <FormHeader>
-        <h3>Solicitar consulta</h3>
-        <p>Preencha os dados abaixo para abrir a triagem no WhatsApp.</p>
-      </FormHeader>
-
       <FormRow>
         <Field
           id="contact-name"
@@ -107,7 +89,7 @@ const ContactForm = () => {
           <Input
             id="contact-name"
             autoComplete="name"
-            placeholder="Maria Silva…"
+            placeholder="Maria Silva"
             aria-required="true"
             aria-invalid={!!errors.name}
             aria-describedby={errors.name ? 'contact-name-error' : undefined}
@@ -124,7 +106,7 @@ const ContactForm = () => {
             type="tel"
             inputMode="tel"
             autoComplete="tel"
-            placeholder="(11) 99999-9999…"
+            placeholder="(11) 99999-9999"
             aria-required="true"
             aria-invalid={!!errors.phone}
             aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
@@ -141,18 +123,14 @@ const ContactForm = () => {
             inputMode="email"
             autoComplete="email"
             spellCheck={false}
-            placeholder="nome@exemplo.com…"
+            placeholder="nome@exemplo.com"
             aria-required="true"
             aria-invalid={!!errors.email}
             aria-describedby={errors.email ? 'contact-email-error' : undefined}
             {...register('email')}
           />
         </Field>
-        <Field
-          id="contact-area"
-          label="Área de interesse"
-          error={errors.area?.message}
-        >
+        <Field id="contact-area" label="Assunto" error={errors.area?.message}>
           <Select
             id="contact-area"
             autoComplete="off"
@@ -161,7 +139,7 @@ const ContactForm = () => {
             aria-describedby={errors.area ? 'contact-area-error' : undefined}
             {...register('area')}
           >
-            <option value="">Selecione…</option>
+            <option value="">Selecione</option>
             {AREA_OPTIONS.map(option => (
               <option key={option} value={option}>
                 {option}
@@ -173,14 +151,14 @@ const ContactForm = () => {
 
       <Field
         id="contact-message"
-        label="Resumo do caso"
+        label="O que aconteceu"
         error={errors.message?.message}
       >
         <Textarea
           id="contact-message"
-          rows={3}
+          rows={5}
           autoComplete="off"
-          placeholder="Descreva brevemente a situação…"
+          placeholder="Conte do seu jeito, sem se preocupar com os termos"
           aria-required="true"
           aria-invalid={!!errors.message}
           aria-describedby={
@@ -190,9 +168,7 @@ const ContactForm = () => {
         />
       </Field>
 
-      <Button type="submit" variant="solid" chevron fullWidth>
-        Enviar pelo WhatsApp
-      </Button>
+      <Button type="submit">Continuar no WhatsApp</Button>
 
       {feedback.status === 'opened' && (
         <StatusMessage role="status" aria-live="polite">

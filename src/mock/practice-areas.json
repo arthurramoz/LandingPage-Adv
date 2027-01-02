@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "familia",
+    "title": "Família",
+    "fullTitle": "Direito de Família",
+    "description": "Divórcio, guarda, pensão alimentícia, inventário e planejamento sucessório.",
+    "situations": [
+      "Quero me separar e temos filhos.",
+      "A pensão não está sendo paga.",
+      "Perdi alguém e preciso fazer o inventário."
+    ],
+    "documents": [
+      "Certidão de casamento ou de nascimento dos filhos",
+      "Comprovantes de renda e de despesas",
+      "Documentos dos bens da família"
+    ]
+  },
+  {
+    "slug": "trabalhista",
+    "title": "Trabalho",
+    "fullTitle": "Direito Trabalhista",
+    "description": "Rescisão, horas extras, assédio moral, vínculo e indenizações.",
+    "situations": [
+      "Trabalhei a mais e não recebi.",
+      "Fui demitido e a conta não fecha.",
+      "Trabalho sem registro na carteira."
+    ],
+    "documents": [
+      "Carteira de trabalho e contrato",
+      "Holerites e comprovantes de pagamento",
+      "Mensagens e registros de horário"
+    ]
+  },
+  {
+    "slug": "civel",
+    "title": "Contratos e cobranças",
+    "fullTitle": "Direito Cível",
+    "description": "Contratos, cobranças, responsabilidade civil e resolução de conflitos.",
+    "situations": [
+      "Assinei um contrato que não foi cumprido.",
+      "Alguém me deve e não paga.",
+      "Sofri um prejuízo por culpa de outra pessoa."
+    ],
+    "documents": [
+      "Contrato ou combinado por escrito",
+      "Comprovantes de pagamento",
+      "Conversas, emails e notificações"
+    ]
+  },
+  {
+    "slug": "consumidor",
+    "title": "Consumidor",
+    "fullTitle": "Direito do Consumidor",
+    "description": "Cobrança indevida, defeito em produto ou serviço e prática abusiva.",
+    "situations": [
+      "Estão cobrando uma dívida que não é minha.",
+      "O produto veio com defeito e a loja não resolve.",
+      "O plano de saúde negou um atendimento."
+    ],
+    "documents": [
+      "Nota fiscal ou comprovante de compra",
+      "Números de protocolo",
+      "Cartas de cobrança e mensagens"
+    ]
+  },
+  {
+    "slug": "imobiliario",
+    "title": "Imóveis",
+    "fullTitle": "Direito Imobiliário",
+    "description": "Compra e venda, locação, usucapião e regularização de imóveis.",
+    "situations": [
+      "O imóvel comprado não foi entregue.",
+      "Tenho um problema com o aluguel.",
+      "Moro há anos e não tenho escritura."
+    ],
+    "documents": [
+      "Contrato de compra ou de locação",
+      "Matrícula atualizada do imóvel",
+      "Contas e comprovantes de endereço"
+    ]
+  },
+  {
+    "slug": "previdenciario",
+    "title": "Aposentadoria e INSS",
+    "fullTitle": "Direito Previdenciário",
+    "description": "Aposentadoria, benefícios do INSS, revisões e planejamento previdenciário.",
+    "situations": [
+      "Meu benefício foi negado.",
+      "Não sei se já posso me aposentar.",
+      "O valor que recebo parece errado."
+    ],
+    "documents": [
+      "Carta de concessão ou de negativa do INSS",
+      "Extrato de contribuições",
+      "Carteira de trabalho e laudos médicos"
+    ]
+  }
+]

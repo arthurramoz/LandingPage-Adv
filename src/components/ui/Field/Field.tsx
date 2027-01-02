@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { Icon } from '@iconify/react';
+import Icon from '@/components/ui/Icon/Icon';
 import { ErrorMessage, FieldRoot, Label } from './styles';
 
 interface FieldProps {
@@ -16,12 +16,7 @@ const Field = ({ id, label, error, children }: FieldProps) => (
     <ErrorMessage id={`${id}-error`} aria-live="polite">
       {error && (
         <>
-          <Icon
-            icon="mdi:alert-circle-outline"
-            width={16}
-            height={16}
-            aria-hidden="true"
-          />
+          <Icon name="alert" size={18} />
           {error}
         </>
       )}

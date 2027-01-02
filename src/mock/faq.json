@@ -1,0 +1,22 @@
+[
+  {
+    "question": "Como é a primeira conversa?",
+    "answer": "Você relata o que aconteceu, a Dra. Celina avalia a situação e explica os caminhos possíveis e os prazos envolvidos. Pode ser presencial ou por vídeo."
+  },
+  {
+    "question": "O que devo levar?",
+    "answer": "Documentos pessoais e tudo que se relacione ao caso: contratos, comprovantes, mensagens, notificações e processos já existentes. Se faltar algo, a conversa acontece do mesmo jeito."
+  },
+  {
+    "question": "Minhas informações ficam em sigilo?",
+    "answer": "Sim. Tudo o que você compartilhar é protegido pelo sigilo profissional e tratado conforme a LGPD."
+  },
+  {
+    "question": "Existe prazo para procurar uma advogada?",
+    "answer": "Muitos direitos têm prazo para serem cobrados, e ele muda conforme o assunto. Se você recebeu uma notificação ou uma intimação, leve o documento logo na primeira conversa."
+  },
+  {
+    "question": "Moro em outra cidade. Posso ser atendido?",
+    "answer": "Sim. Além do atendimento presencial em São Paulo, há conversas e acompanhamento online para todo o Brasil."
+  }
+]

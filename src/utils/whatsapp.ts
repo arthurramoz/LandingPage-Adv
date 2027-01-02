@@ -1,7 +1,4 @@
-import { SITE } from '@/data/site';
+import { getSite } from '@/services/content.service';
 
 export const buildWhatsAppLink = (message: string) =>
-  `https://wa.me/${SITE.phoneRaw}?text=${encodeURIComponent(message)}`;
-
-export const WHATSAPP_DEFAULT_MESSAGE =
-  'Olá Dra. Solange! Gostaria de agendar uma consulta.';
+  `https://wa.me/${getSite().phoneRaw}?text=${encodeURIComponent(message)}`;

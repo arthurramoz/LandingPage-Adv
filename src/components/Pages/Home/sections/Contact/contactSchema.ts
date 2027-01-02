@@ -8,7 +8,7 @@ export interface ContactFormData {
   message: string;
 }
 
-export const OTHER_AREA = 'Outra questão jurídica';
+export const OTHER_AREA = 'Outro assunto';
 
 export const contactSchema = yup.object({
   name: yup.string().trim().required('Informe seu nome completo.'),
@@ -27,13 +27,13 @@ export const contactSchema = yup.object({
     .string()
     .trim()
     .email('Informe um email válido, como nome@exemplo.com.')
-    .required('Informe seu email para retorno formal.'),
-  area: yup.string().required('Selecione uma área jurídica.'),
+    .required('Informe seu email.'),
+  area: yup.string().required('Selecione o assunto.'),
   message: yup
     .string()
     .trim()
-    .required('Descreva brevemente o seu caso ou dúvida.'),
+    .required('Conte em poucas palavras o que aconteceu.'),
 });
 
 export const buildContactMessage = (data: ContactFormData) =>
-  `Olá Dra. Solange!\n\nMe chamo *${data.name}* e gostaria de agendar uma consulta.\n\n*Área de interesse:* ${data.area}\n*Email:* ${data.email}\n*Telefone:* ${data.phone}\n\n*Resumo do caso:* ${data.message}`;
+  `Olá, Dra. Celina.\n\nMe chamo *${data.name}* e gostaria de agendar uma conversa.\n\n*Assunto:* ${data.area}\n*Email:* ${data.email}\n*Telefone:* ${data.phone}\n\n*O que aconteceu:* ${data.message}`;

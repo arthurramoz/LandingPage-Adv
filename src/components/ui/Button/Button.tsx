@@ -1,16 +1,8 @@
 import { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
-import { Icon } from '@iconify/react';
-import {
-  ChevronBadge,
-  StyledAnchor,
-  StyledButton,
-  ButtonVariant,
-} from './styles';
+import { ButtonTone, StyledAnchor, StyledButton } from './styles';
 
 interface CommonProps {
-  variant?: ButtonVariant;
-  fullWidth?: boolean;
-  chevron?: boolean;
+  tone?: ButtonTone;
   children: ReactNode;
 }
 
@@ -19,51 +11,19 @@ type AnchorProps = CommonProps &
 type NativeButtonProps = CommonProps &
   ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined };
 
-type ButtonProps = AnchorProps | NativeButtonProps;
-
 const Button = ({
-  variant = 'solid',
-  fullWidth = false,
-  chevron = false,
+  tone = 'dark',
   children,
   ...rest
-}: ButtonProps) => {
-  const inner = (
-    <>
-      <span>{children}</span>
-      {chevron && (
-        <ChevronBadge $variant={variant} aria-hidden="true">
-          <Icon icon="mdi:chevron-right" width={16} height={16} />
-        </ChevronBadge>
-      )}
-    </>
-  );
-
-  if ('href' in rest && rest.href) {
-    const anchorProps = rest as AnchorHTMLAttributes<HTMLAnchorElement>;
-    return (
-      <StyledAnchor
-        $variant={variant}
-        $fullWidth={fullWidth}
-        $hasChevron={chevron}
-        {...anchorProps}
-      >
-        {inner}
-      </StyledAnchor>
-    );
-  }
-
-  return (
-    <StyledButton
-      type="button"
-      $variant={variant}
-      $fullWidth={fullWidth}
-      $hasChevron={chevron}
-      {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}
-    >
-      {inner}
+}: AnchorProps | NativeButtonProps) =>
+  rest.href === undefined ? (
+    <StyledButton type="button" $tone={tone} {...rest}>
+      {children}
     </StyledButton>
+  ) : (
+    <StyledAnchor $tone={tone} {...rest}>
+      {children}
+    </StyledAnchor>
   );
-};
 
 export default Button;

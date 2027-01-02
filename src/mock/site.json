@@ -1,0 +1,18 @@
+{
+  "name": "Celina Linhares Advocacia",
+  "brand": "Celina Linhares",
+  "lawyer": "Dra. Celina Linhares",
+  "oab": "OAB/SP 000.000",
+  "city": "São Paulo/SP",
+  "phone": "(11) 94100 6962",
+  "phoneRaw": "5511941006962",
+  "email": "arthurmoreiraramosdev@gmail.com",
+  "address": "Rua Exemplo, 123, Centro, São Paulo/SP",
+  "hours": "Segunda a sexta, das 9h às 18h",
+  "navigation": [
+    { "label": "Como funciona", "href": "#como-funciona" },
+    { "label": "Áreas", "href": "#areas" },
+    { "label": "Sobre", "href": "#sobre" },
+    { "label": "Dúvidas", "href": "#duvidas" }
+  ]
+}

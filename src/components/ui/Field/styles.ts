@@ -10,7 +10,7 @@ export const FieldRoot = styled.div`
 export const Label = styled.label`
   font-size: ${({ theme }) => theme.fontSizes.sm};
   font-weight: ${({ theme }) => theme.fontWeights.medium};
-  color: ${({ theme }) => theme.colors.primary};
+  color: ${({ theme }) => theme.colors.text};
 `;
 
 const control = css`
@@ -20,7 +20,7 @@ const control = css`
   border: ${({ theme }) => theme.rules.hair} solid
     ${({ theme }) => theme.colors.ruleStrong};
   border-radius: ${({ theme }) => theme.radius.input};
-  background-color: ${({ theme }) => theme.colors.paper};
+  background-color: ${({ theme }) => theme.colors.plate};
   color: ${({ theme }) => theme.colors.text};
   font-size: ${({ theme }) => theme.fontSizes.sm};
   font-weight: ${({ theme }) => theme.fontWeights.regular};
@@ -32,7 +32,7 @@ const control = css`
 
   &:focus-visible {
     outline: none;
-    border-color: ${({ theme }) => theme.colors.primary};
+    border-color: ${({ theme }) => theme.colors.thread};
     background-color: ${({ theme }) => theme.colors.plate};
     box-shadow: ${({ theme }) => theme.shadows.focusInset};
   }
