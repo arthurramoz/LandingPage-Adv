@@ -6,7 +6,7 @@
 
 <img src="docs/thread.gif" width="800" alt="A tangled green thread unwinds while the page scrolls and becomes a straight line connecting the four steps of the service">
 
-[Live site](https://adv-solange-pied.vercel.app) · [Português](#em-português)
+[Live site](https://celina-linhares-advocacia.vercel.app) · [Português](#em-português)
 
 </div>
 
